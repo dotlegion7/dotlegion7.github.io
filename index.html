@@ -3,243 +3,767 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dotlegion · History's battles, re-fought in simulation</title>
-<meta name="claude:search" content="The website for Dotlegion, a YouTube channel that re-fights history's battles as dot simulations. A deep red page with an animated ring of dots closing around a trapped army, an explanation of how each battle is simulated, a note on historical sources, and links to the channel. Similar to a studio or documentary channel homepage.">
-<meta name="description" content="Dotlegion re-fights history's great battles in simulation. Armies built from dots, rules drawn from the sources, each battle run again and again to find what really decided it.">
+<title>Re-fight Cannae yourself · Dotlegion</title>
+<meta name="description" content="Play the Cannae simulation from Dotlegion's first episode. Change the Roman formation, hold Hannibal's cavalry, halt the chase, and see if you can save Rome in 216 BC.">
 <meta name="theme-color" content="#6E1B12">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="canonical" href="https://dotlegion.co.uk/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://dotlegion.co.uk/cannae/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dotlegion · History's battles, re-fought in simulation">
-<meta property="og:description" content="Armies built from dots. Rules drawn from the sources. Each battle run again and again to find what really decided it.">
-<meta property="og:url" content="https://dotlegion.co.uk/">
+<meta property="og:title" content="Re-fight Cannae yourself · Dotlegion">
+<meta property="og:description" content="80,000 Romans, one trap, and the one change that halved their losses. Change the battle and fight it again.">
+<meta property="og:url" content="https://dotlegion.co.uk/cannae/">
 <meta property="og:image" content="https://dotlegion.co.uk/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&display=swap">
 <style>
-:root{color-scheme:dark;--red:#6E1B12;--red2:#842318;--deep:#1E1513;--bone:#F1E6D2;--black:#160F0C;--dusk:#EBD3C6;--bright:#B42A1B;--max:1180px}
+:root{color-scheme:dark;--red:#6E1B12;--red2:#842318;--deep:#1E1513;--bone:#F1E6D2;--black:#160F0C;--dusk:#EBD3C6;--bright:#B42A1B;--line:rgba(241,230,210,.14);--max:1240px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--red);color:var(--bone);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--bone);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
 p{margin:0}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;transition:transform .15s ease,background .15s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
 .wm{font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .wm i{display:inline-block;width:.44em;height:.44em;border-radius:50%;background:currentColor;margin:0 .1em;vertical-align:.05em}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+header{padding:18px 0;background:var(--red)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px}
+.brand svg{width:32px;height:32px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{font-weight:500;text-decoration:none;padding:9px 14px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center}
+nav a:hover{background:rgba(241,230,210,.1)}
+nav .yt{background:var(--bone);color:var(--black);font-weight:800}
+@media(max-width:600px){nav a.opt{display:none}}
+.intro{background:var(--red);padding:26px 0 34px}
+.intro .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dusk);font-weight:500}
+.intro h1{font-size:clamp(34px,4.6vw,56px);margin-top:8px}
+.intro p{color:var(--dusk);max-width:62ch;margin-top:12px;font-size:17px}
+.watch{display:inline-flex;align-items:center;gap:10px;padding:0 20px;min-height:46px;border-radius:999px;border:2px solid rgba(241,230,210,.55);text-decoration:none;font-weight:800}
+.watch:hover{border-color:var(--bone)}
+/* lab */
+.lab{padding:28px 0 64px}
+.lab .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:'stage plan' 'batch plan';gap:22px;align-items:start}
+.stagecol{grid-area:stage}.panel{grid-area:plan}.batch{grid-area:batch}
+@media(max-width:980px){.lab .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:'stage' 'plan' 'batch'}}
+
+.field{position:relative;background:var(--black);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.field canvas{display:block;width:100%;aspect-ratio:16/10;height:auto}
+.legend{position:absolute;left:14px;top:12px;display:flex;gap:14px;font-size:13px;background:rgba(22,15,12,.72);padding:6px 12px;border-radius:999px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:50%}
+.clock{position:absolute;right:14px;top:12px;font-size:13px;background:rgba(22,15,12,.72);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.field canvas{aspect-ratio:4/3}.legend{font-size:12px;gap:10px;padding:5px 10px;left:10px;top:10px}.clock{top:auto;bottom:10px;right:10px;font-size:12px}.banner{bottom:44px!important;font-size:14px}}
+.banner{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(22,15,12,.86);border:1px solid var(--line);padding:10px 16px;border-radius:14px;font-weight:500;text-align:center;max-width:90%;opacity:0;transition:opacity .4s}
+.banner.on{opacity:1}
+.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:640px){.readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:rgba(241,230,210,.05);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .k{font-size:12.5px;color:var(--dusk);opacity:.9}
+.stat .v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.stat .bar{height:4px;border-radius:2px;background:rgba(241,230,210,.12);margin-top:8px;overflow:hidden}
+.stat .bar i{display:block;height:100%;width:0;background:var(--bone);transition:width .25s}
+.stat.h .bar i{background:var(--bright)}
+.transport{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font-weight:800;background:rgba(241,230,210,.1)}
+.btn:hover{background:rgba(241,230,210,.18)}
+.btn.main{background:var(--bone);color:var(--black)}
+.btn.main:hover{background:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.seg{display:inline-flex;background:rgba(241,230,210,.08);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:0 12px;min-height:38px;border-radius:999px;cursor:pointer;font-weight:500;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--bone);color:var(--black);font-weight:800}
+.panel{background:rgba(241,230,210,.04);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{font-size:20px}
+.panel .sub{color:var(--dusk);font-size:14px;margin-top:4px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.presets button{border:1px solid rgba(241,230,210,.3);background:none;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14px;font-weight:500}
+.presets button:hover{border-color:var(--bone)}
+.presets button[aria-pressed=true]{background:var(--bone);color:var(--black);border-color:var(--bone);font-weight:800}
+.ctl{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.ctl label,.ctl .lbl{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:15px}
+.ctl .val{font-weight:500;color:var(--dusk);font-variant-numeric:tabular-nums;text-align:right}
+.ctl .help{font-size:13px;color:var(--dusk);opacity:.85;margin-top:6px}
+.ctl .seg{margin-top:10px;display:flex}
+.ctl .seg button{flex:1}
+input[type=range]{width:100%;margin-top:10px;accent-color:var(--bone);height:28px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--dusk);opacity:.75}
+.seedrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.seedrow output{font-variant-numeric:tabular-nums;color:var(--dusk)}
+/* batch */
+.batch{background:rgba(241,230,210,.04);border:1px solid var(--line);border-radius:18px;padding:18px}
+.batch h3{font-size:18px}
+.batch .sub{color:var(--dusk);font-size:14px;margin-top:4px}
+.prog{height:6px;border-radius:3px;background:rgba(241,230,210,.12);margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--bone);transition:width .2s}
+.strip{position:relative;height:74px;margin-top:14px;border-bottom:1px solid var(--line)}
+.strip .tick{position:absolute;bottom:-20px;font-size:11.5px;color:var(--dusk);transform:translateX(-50%)}
+.strip .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--bone);transform:translate(-50%,0)}
+.strip .ref{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed rgba(180,42,27,.9)}
+.strip .ref span{position:absolute;top:-2px;left:6px;font-size:11.5px;color:#e88a7d;white-space:nowrap}
+.bres{margin-top:30px;font-size:16px}
+.bres b{font-weight:800}
+/* info sections */
+.info{background:var(--bone);color:var(--black);padding:72px 0}
+.info h2{font-size:clamp(28px,3.4vw,40px)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card:hover{border-color:var(--bright)}
+.card .n{font-size:13px;color:#7a5a52;font-weight:500}
+.card .pc{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.card .d{font-size:14px;color:#4b3a35}
+.card .tag{font-size:12.5px;font-weight:800;color:var(--bright);margin-top:auto}
+.how{background:var(--deep);padding:72px 0}
+.how .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+@media(max-width:860px){.how .wrap{grid-template-columns:minmax(0,1fr)}}
+.how h2{font-size:clamp(26px,3vw,36px)}
+.how p,.how li{color:var(--dusk)}
+.how p{margin-top:14px}
+.how ul{margin:14px 0 0;padding-left:20px;display:grid;gap:8px}
+.how .note{margin-top:22px;font-size:14px;opacity:.85}
+footer{background:var(--black);color:var(--dusk);padding:32px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .wm{color:var(--bone);font-size:22px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="mark" viewBox="36 36 128 128">
-<g fill="#F1E6D2"><circle cx="156" cy="100" r="5.5"/><circle cx="151.7" cy="121.4" r="5.5"/><circle cx="139.6" cy="139.6" r="5.5"/><circle cx="121.4" cy="151.7" r="5.5"/><circle cx="100" cy="156" r="5.5"/><circle cx="78.6" cy="151.7" r="5.5"/><circle cx="60.4" cy="139.6" r="5.5"/><circle cx="60.4" cy="60.4" r="5.5"/><circle cx="78.6" cy="48.3" r="5.5"/><circle cx="100" cy="44" r="5.5"/><circle cx="121.4" cy="48.3" r="5.5"/><circle cx="139.6" cy="60.4" r="5.5"/><circle cx="151.7" cy="78.6" r="5.5"/></g>
-<g fill="#160F0C"><circle cx="87" cy="87" r="5.5"/><circle cx="100" cy="87" r="5.5"/><circle cx="113" cy="87" r="5.5"/><circle cx="87" cy="100" r="5.5"/><circle cx="100" cy="100" r="5.5"/><circle cx="113" cy="100" r="5.5"/><circle cx="87" cy="113" r="5.5"/><circle cx="100" cy="113" r="5.5"/><circle cx="113" cy="113" r="5.5"/></g>
+<g fill="#E2CDA0"><circle cx="54.6" cy="100.0" r="2.18" opacity="0.3"/><circle cx="57.5" cy="84.0" r="2.77" opacity="0.43"/><circle cx="65.8" cy="70.0" r="3.28" opacity="0.53"/><circle cx="78.6" cy="59.9" r="3.76" opacity="0.62"/><circle cx="94.1" cy="54.9" r="4.23" opacity="0.7"/><circle cx="110.3" cy="55.7" r="4.69" opacity="0.78"/><circle cx="125.2" cy="62.2" r="5.14" opacity="0.86"/><circle cx="136.9" cy="73.5" r="5.58" opacity="0.93"/><circle cx="143.9" cy="88.2" r="6.02"/><circle cx="57.5" cy="116.0" r="2.77" opacity="0.43"/><circle cx="65.8" cy="130.0" r="3.28" opacity="0.53"/><circle cx="78.6" cy="140.1" r="3.76" opacity="0.62"/><circle cx="94.1" cy="145.1" r="4.23" opacity="0.7"/><circle cx="110.3" cy="144.3" r="4.69" opacity="0.78"/><circle cx="125.2" cy="137.8" r="5.14" opacity="0.86"/><circle cx="136.9" cy="126.5" r="5.58" opacity="0.93"/><circle cx="143.9" cy="111.8" r="6.02"/></g>
+<g fill="#140C0A"><circle cx="88.7" cy="88.7" r="3.97"/><circle cx="100.0" cy="88.7" r="3.97"/><circle cx="111.3" cy="88.7" r="3.97"/><circle cx="88.7" cy="100.0" r="3.97"/><circle cx="100.0" cy="100.0" r="3.97"/><circle cx="111.3" cy="100.0" r="3.97"/><circle cx="88.7" cy="111.3" r="3.97"/><circle cx="100.0" cy="111.3" r="3.97"/><circle cx="111.3" cy="111.3" r="3.97"/></g>
 </symbol>
 </svg>
 
-<style>
-header{padding:20px 0}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:24px}
-.brand svg{width:34px;height:34px}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a{font-weight:500;text-decoration:none;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-nav a:hover{background:rgba(241,230,210,.1)}
-nav .yt{background:var(--bone);color:var(--black);font-weight:800}
-nav .yt:hover{background:#fff}
-@media(max-width:600px){nav a.opt{display:none}}
-.hero{padding:24px 0 72px;background:radial-gradient(ellipse at 70% 45%,var(--red2),var(--red) 60%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(40px,5.4vw,68px)}
-.hero p.lead{font-size:clamp(18px,1.9vw,21px);color:var(--dusk);max-width:34ch;margin-top:22px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.b1{background:var(--bone);color:var(--black)}
-.b1:hover{background:#fff}
-.b2{border:2px solid rgba(241,230,210,.55)}
-.b2:hover{border-color:var(--bone)}
-.stage{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center}
-.stage canvas{width:100%;height:100%;display:block}
-.stage figcaption{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:14px;color:var(--dusk);opacity:.85}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:-1;max-width:380px}}
-</style>
 <header>
 <div class="wrap">
-<a class="brand wm" href="#top" aria-label="Dotlegion home"><svg aria-hidden="true"><use href="#mark" width="100%" height="100%"/></svg><span>d<i></i>tlegion</span></a>
+<a class="brand wm" href="/" aria-label="Dotlegion home"><svg aria-hidden="true"><use href="#mark" width="100%" height="100%"/></svg><span>d<i></i>tlegion</span></a>
 <nav aria-label="Main">
-<a href="/cannae/">Play Cannae</a>
-<a class="opt" href="#method">How it works</a>
-<a class="opt" href="#sources">Our sources</a>
-<a class="opt" href="#mark-story">The mark</a>
+<a class="opt" href="#results">What the video found</a>
+<a class="opt" href="#how">How it works</a>
 <a class="yt" href="https://www.youtube.com/@DotLegion?sub_confirmation=1">Subscribe</a>
 </nav>
 </div>
 </header>
 
-<section class="hero" id="top">
+<section class="intro">
 <div class="wrap">
 <div>
-<h1>History's battles, re‑fought in simulation.</h1>
-<p class="lead">Armies built from dots. Rules drawn from the sources. Each battle run again and again, until it shows what really decided it.</p>
-<div class="ctas">
-<a class="btn b1" href="https://www.youtube.com/@DotLegion">Watch on YouTube</a>
-<a class="btn b2" href="/cannae/">Play Cannae</a>
+<div class="kicker">Episode 1 · Cannae, 216 BC · Playable</div>
+<h1>Re‑fight Cannae yourself.</h1>
+<p>About 80,000 Roman infantry against a smaller army that let its centre bend. Change the Roman plan, press Fight, and see if you can do better than Varro. It's the same simulation as the video, so every result you get here is a real run.</p>
 </div>
-</div>
-<figure class="stage" style="margin:0">
-<canvas id="sim" role="img" aria-label="Animation: a block of dark dots marches in, then a ring of light dots closes around it"></canvas>
-<figcaption>An encirclement, the oldest trap in war</figcaption>
-</figure>
+<a class="watch" href="https://youtu.be/FCFaMoGWRxc" rel="noopener"><span aria-hidden="true">▶</span> Watch the episode</a>
 </div>
 </section>
 
-<style>
-.method{background:var(--deep);padding:96px 0}
-.method h2,.mark-sec h2,.play h2{font-size:clamp(32px,4.2vw,48px)}
-.method .intro{color:var(--dusk);max-width:60ch;margin-top:16px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
-.step{background:rgba(241,230,210,.05);border-radius:18px;padding:28px}
-.step svg{width:100%;height:110px;display:block;margin-bottom:22px}
-.step h3{font-size:24px}
-.step p{color:var(--dusk);margin-top:10px;font-size:16px}
-@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="method" id="method">
+<main class="lab" id="lab">
 <div class="wrap">
-<h2>How a battle gets re‑fought</h2>
-<p class="intro">Every soldier, or every unit, is a dot that follows a handful of simple rules. Put enough of them on a field and the battle plays itself out. Then we change one thing and fight it again.</p>
-<div class="steps">
-<article class="step">
-<svg viewBox="0 0 320 110" aria-hidden="true"><g fill="#F1E6D2"><circle cx="40" cy="25" r="7"/><circle cx="62" cy="25" r="7"/><circle cx="84" cy="25" r="7"/><circle cx="40" cy="55" r="7"/><circle cx="62" cy="55" r="7"/><circle cx="84" cy="55" r="7"/><circle cx="40" cy="85" r="7"/><circle cx="62" cy="85" r="7"/><circle cx="84" cy="85" r="7"/></g><g fill="#B42A1B"><circle cx="236" cy="25" r="7"/><circle cx="258" cy="25" r="7"/><circle cx="280" cy="25" r="7"/><circle cx="236" cy="55" r="7"/><circle cx="258" cy="55" r="7"/><circle cx="280" cy="55" r="7"/><circle cx="236" cy="85" r="7"/><circle cx="258" cy="85" r="7"/><circle cx="280" cy="85" r="7"/></g></svg>
-<h3>Build the armies</h3>
-<p>Numbers, formations and troop types come from the historical sources. Where the sources disagree, we build every version they allow.</p>
-</article>
-<article class="step">
-<svg viewBox="0 0 320 110" aria-hidden="true"><circle cx="160" cy="55" r="9" fill="#F1E6D2"/><circle cx="160" cy="55" r="26" fill="none" stroke="#F1E6D2" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 7"/><circle cx="160" cy="55" r="46" fill="none" stroke="#F1E6D2" stroke-opacity=".22" stroke-width="2" stroke-dasharray="3 9"/></svg>
-<h3>Set the rules</h3>
-<p>Each dot keeps formation, tires, loses heart and reacts to the ground under it. Simple rules, the same for both sides.</p>
-</article>
-<article class="step">
-<svg viewBox="0 0 320 110" aria-hidden="true"><g fill="#F1E6D2"><circle cx="70" cy="70" r="7" opacity=".25"/><circle cx="110" cy="40" r="7" opacity=".4"/><circle cx="150" cy="78" r="7" opacity=".55"/><circle cx="190" cy="32" r="7" opacity=".7"/><circle cx="230" cy="62" r="7" opacity=".85"/></g><circle cx="268" cy="44" r="9" fill="#B42A1B"/></svg>
-<h3>Run it again and again</h3>
-<p>One run proves nothing. We fight each battle many times, change one decision at a time, and look for what actually changes the outcome.</p>
-</article>
+<div class="stagecol">
+<div class="field">
+<canvas id="cv" role="img" aria-label="Battlefield from above. Roman dots in bone on the left, Hannibal's army in red on the right."></canvas>
+<div class="legend" aria-hidden="true"><span><b style="background:#F1E6D2"></b>Rome</span><span><b style="background:#B42A1B"></b>Hannibal</span><span><b style="background:#F1E6D2;opacity:.3"></b>Fleeing</span></div>
+<div class="clock" id="clock" aria-hidden="true">Ready</div>
+<div class="banner" id="banner" role="status" aria-live="polite"></div>
+</div>
+<div class="readout" aria-live="off">
+<div class="stat"><div class="k">Roman infantry lost</div><div class="v" id="sLost">0%</div><div class="bar"><i id="bLost"></i></div></div>
+<div class="stat"><div class="k">Romans able to fight right now</div><div class="v" id="sReach">0%</div><div class="bar"><i id="bReach"></i></div></div>
+<div class="stat h"><div class="k">Hannibal's infantry still fighting</div><div class="v" id="sHan">100%</div><div class="bar"><i id="bHan" style="width:100%"></i></div></div>
+<div class="stat"><div class="k">Hannibal's cavalry</div><div class="v" id="sCav" style="font-size:18px;line-height:1.5">Out on the wings</div></div>
+</div>
+<div class="transport">
+<button class="btn main" id="play" type="button"><span id="playTxt">Fight</span></button>
+<button class="btn" id="restart" type="button">Restart</button>
+<div class="seg" role="group" aria-label="Speed">
+<button type="button" data-speed="1" aria-pressed="false">1×</button>
+<button type="button" data-speed="4" aria-pressed="true">4×</button>
+<button type="button" data-speed="16" aria-pressed="false">Fast</button>
+</div>
+<button class="btn" id="share" type="button">Copy link to this battle</button>
+</div>
+
+
+</div>
+
+<aside class="panel" aria-labelledby="ph">
+<h2 id="ph">Your battle plan</h2>
+<p class="sub">Start from what happened, or one of the video's three fixes.</p>
+<div class="presets" role="group" aria-label="Presets">
+<button type="button" data-p="history">What happened</button>
+<button type="button" data-p="fix1">Fix 1: wider line</button>
+<button type="button" data-p="fix2">Fix 2: halt</button>
+<button type="button" data-p="fix3">Fix 3: hold the wings</button>
+<button type="button" data-p="fix13">Fixes 1 + 3</button>
+</div>
+
+<div class="ctl">
+<label for="front">Roman front <span class="val" id="vFront"></span></label>
+<input type="range" id="front" min="20" max="100" step="4" value="40">
+<div class="ends"><span>Deep block</span><span>Wide line</span></div>
+<p class="help">At Cannae the Romans packed into a narrow, unusually deep formation. A wider front puts more men in reach of the enemy.</p>
+</div>
+
+<div class="ctl">
+<label for="men">Roman infantry <span class="val" id="vMen"></span></label>
+<input type="range" id="men" min="500" max="1000" step="20" value="800">
+<div class="ends"><span>50,000</span><span>100,000</span></div>
+<p class="help">Polybius puts the Roman infantry at about 80,000. Historians argue over that number, so try your own.</p>
+</div>
+
+<div class="ctl">
+<label for="rq">Roman fighting quality <span class="val" id="vRq"></span></label>
+<input type="range" id="rq" min="0.6" max="1.2" step="0.05" value="0.85">
+<div class="ends"><span>Raw recruits</span><span>Veterans</span></div>
+<p class="help">Many of Rome's men at Cannae were new levies. Hannibal's held-back Libyans are rated 1.2.</p>
+</div>
+
+<div class="ctl">
+<div class="lbl" id="lCav">Hannibal's cavalry</div>
+<div class="seg" role="group" aria-labelledby="lCav">
+<button type="button" data-cav="ride" aria-pressed="true">Rides round behind</button>
+<button type="button" data-cav="held" aria-pressed="false">Held off</button>
+</div>
+<div id="timingBox">
+<label for="cavt" style="margin-top:14px">Arrives <span class="val" id="vCavt"></span></label>
+<input type="range" id="cavt" min="0" max="2" step="1" value="1">
+<div class="ends"><span>Early</span><span>Late</span></div>
+</div>
+<p class="help">Hannibal had the stronger cavalry. "Held off" means Rome's own horsemen keep his away from the infantry's back.</p>
+</div>
+
+<div class="ctl">
+<div class="lbl" id="lChase">When Hannibal's centre gives way</div>
+<div class="seg" role="group" aria-labelledby="lChase">
+<button type="button" data-chase="chase" aria-pressed="true">Chase it</button>
+<button type="button" data-chase="halt" aria-pressed="false">Halt at a line</button>
+</div>
+<p class="help">His centre bent back on purpose, drawing the Romans forward into the trap.</p>
+</div>
+
+<div class="ctl">
+<div class="lbl">Battle number <span class="val"><output id="vSeed"></output></span></div>
+<div class="seedrow"><button class="btn" id="dice" type="button" style="min-height:38px">New random start</button></div>
+<p class="help">Same settings, different small chances. Each number always replays the same battle.</p>
+</div>
+</aside>
+<section class="batch" aria-labelledby="bh">
+<h3 id="bh">One battle proves nothing. Fight it 20 times.</h3>
+<p class="sub">Runs your settings with 20 different starts, the way the video tested every version. Takes about a minute.</p>
+<div class="transport"><button class="btn main" id="runBatch" type="button">Fight it 20 times</button><span id="bstatus" class="sub" aria-live="polite"></span></div>
+<div class="prog" aria-hidden="true"><i id="bprog"></i></div>
+<div class="strip" id="strip" aria-hidden="true"></div>
+<p class="bres" id="bres" aria-live="polite"></p>
+</section>
+</div>
+</main>
+
+<section class="info" id="results">
+<div class="wrap">
+<h2>What the video found, 60 battles each</h2>
+<p style="margin-top:12px;max-width:66ch;font-size:17px">Share of the Roman infantry lost, the middle result across 60 runs. Click one to load it into the simulation above.</p>
+<div class="cards">
+<button class="card" data-p="history"><span class="n">What happened</span><span class="pc">69%</span><span class="d">Deep block, cavalry behind, chase the centre.</span><span class="tag">Hannibal's army never broke</span></button>
+<button class="card" data-p="fix1"><span class="n">Fix 1: wider line</span><span class="pc">71%</span><span class="d">Twice as wide, half as deep.</span><span class="tag">Still a massacre</span></button>
+<button class="card" data-p="fix2"><span class="n">Fix 2: halt</span><span class="pc">68%</span><span class="d">Don't chase the retreating centre.</span><span class="tag">Still a massacre</span></button>
+<button class="card" data-p="fix3"><span class="n">Fix 3: hold the wings</span><span class="pc">33%</span><span class="d">Hannibal's cavalry never reaches the Roman rear.</span><span class="tag">His army broke in 56 of 60</span></button>
+<button class="card" data-p="fix13"><span class="n">Fixes 1 + 3</span><span class="pc">29%</span><span class="d">A wider line and the wings held.</span><span class="tag">His army broke in 60 of 60</span></button>
 </div>
 </div>
 </section>
 
-<style>
-.sources{background:var(--bone);color:var(--black);padding:96px 0}
-.sources .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
-.sources h2{font-size:clamp(30px,3.6vw,44px)}
-.sources p{font-size:18px;margin-top:18px;max-width:58ch}
-.sources ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.sources li{background:#fff;border-radius:16px;padding:20px 22px 20px 52px;position:relative;font-weight:500}
-.sources li::before{content:"";position:absolute;left:22px;top:27px;width:12px;height:12px;border-radius:50%;background:var(--bright)}
-@media(max-width:820px){.sources .wrap{grid-template-columns:minmax(0,1fr);gap:32px}}
-</style>
-<section class="sources" id="sources">
+<section class="how" id="how">
 <div class="wrap">
 <div>
-<h2>Most of what we know about ancient battles was written by people who weren't there.</h2>
-<p>Polybius wrote about Cannae decades after it was fought. Livy wrote nearly two centuries later. Their numbers don't always agree, and both had reasons to tell the story their way. So we don't pretend to certainty we don't have.</p>
-</div>
+<h2>How the simulation works</h2>
+<p>Each dot stands for about 100 men. Every dot follows the same few rules, for both armies:</p>
 <ul>
-<li>Where sources disagree, we simulate the whole range instead of picking a side.</li>
-<li>Every episode shows its assumptions on screen and lists its sources.</li>
-<li>The simulation settles what it can, and we say plainly what it can't.</li>
+<li>Move towards the nearest enemy, and fight any enemy within reach.</li>
+<li>Blows from the side land almost twice as hard, and blows from behind three times as hard.</li>
+<li>Men lose heart when they're hit, crowded, surrounded, or when comrades near them run. Below a point, they break and flee.</li>
+<li>Dots can't overlap, so how many Romans can actually reach the enemy comes out of the battle, not from us.</li>
+<li>Hannibal's centre steps back while it's pressed. His Libyans wait on the wings until the Romans push deep enough.</li>
 </ul>
-</div>
-</section>
-
-<style>
-.mark-sec{padding:96px 0;background:var(--red)}
-.mark-sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.diagram{position:relative;max-width:480px;width:100%;justify-self:center}
-.diagram svg{width:100%;aspect-ratio:1/1;height:auto;display:block}
-.tag{position:absolute;font-size:14px;font-weight:500;color:var(--bone);background:rgba(22,15,12,.55);padding:6px 12px;border-radius:999px;white-space:nowrap}
-.mark-sec p{color:var(--dusk);margin-top:18px;max-width:56ch}
-@media(max-width:820px){.mark-sec .wrap{grid-template-columns:minmax(0,1fr)}.tag{font-size:13px}}
-</style>
-<section class="mark-sec" id="mark-story">
-<div class="wrap">
-<div class="diagram">
-<svg role="img" aria-label="The Dotlegion mark: a ring of light dots around a block of dark dots, open on the left"><use href="#mark" width="100%" height="100%"/></svg>
-<span class="tag" style="top:-8%;left:50%;transform:translateX(-50%)">Hannibal's army closes in</span>
-<span class="tag" style="top:68%;left:50%;transform:translateX(-50%)">The Roman army, trapped</span>
-<span class="tag" style="top:50%;left:-4%;transform:translateY(-50%)">The way in</span>
+<p class="note">"Hannibal's army broke" means fewer than 1 in 20 of his infantry were still fighting at the end.</p>
 </div>
 <div>
-<h2>Our mark is a trap.</h2>
-<p>At Cannae in 216 BC, Hannibal let his centre give way. The larger Roman army pushed into the gap, and his wings and cavalry closed in behind them. Surrounded and packed together, the Romans could barely fight back.</p>
-<p>Military schools still teach it, and "a Cannae" became the name for a perfect encirclement. It's the clearest proof of what this channel is about: the bigger army doesn't always win. Exactly how many died is still argued over, which is just the kind of question we like to test.</p>
+<h2>What it can't tell you</h2>
+<p>This is a model, not a time machine. It leaves out light troops, dust, the exact ground and a great deal of human messiness. Even the starting numbers are argued over.</p>
+<p>Almost everything we know about Cannae comes from two writers who weren't there. Polybius wrote about 50 years later; Livy nearly 200 years later. Polybius gives about 70,000 Roman dead; Livy about 48,000. Treat every ancient number as an estimate.</p>
+<p>What the simulation can do is test ideas. Change one thing, fight it again, and see whether the result really moves.</p>
+<p class="note">Sources: Polybius, <i>Histories</i> Book 3. Livy, <i>History of Rome</i> Book 22.</p>
 </div>
-</div>
-</section>
-
-<style>
-.play{background:var(--deep);padding:96px 0}
-.play .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
-.play p{color:var(--dusk);margin-top:14px;max-width:52ch}
-footer{background:var(--black);color:var(--dusk);padding:36px 0;font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-footer .wm{color:var(--bone);font-size:22px}
-footer a{text-decoration:none}
-footer a:hover{text-decoration:underline}
-</style>
-<section class="play" id="play">
-<div class="wrap">
-<div>
-<h2>Play the battles yourself.</h2>
-<p>Every episode comes with a playable version of its simulation, right here. Change the numbers, move the armies, and see if you can beat history. First up: Cannae, 216 BC.</p>
-</div>
-<a class="btn b1" href="/cannae/">Re-fight Cannae</a>
 </div>
 </section>
 
 <footer>
 <div class="wrap">
-<span class="wm">d<i style="background:var(--bright)"></i>tlegion</span>
+<a class="wm" href="/" style="text-decoration:none">d<i style="background:var(--bright)"></i>tlegion</a>
 <span><a href="https://www.youtube.com/@DotLegion">YouTube · @DotLegion</a></span>
 <span>© 2026 Dotlegion. All rights reserved.</span>
 </div>
 </footer>
 
+<script id="engine-src">
+// Dotlegion · Cannae engine. A direct port of the simulation used in Episode 1.
+// 1 dot = 100 men. Romans start on the left facing right, Hannibal's army on the right.
+const CannaeEngine = (() => {
+  const REACH = 1.3, CROWD = 0.95, SENSE = 30.0;
+  const BASE = 0.0016, REAR = 3.0, FLANK = 1.8;
+  const CONTAGION = 0.004, TRAPPED = 0.0015;
+  const K_RINF = 0, K_CENTRE = 1, K_LIB = 2, K_CAV = 3;
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    const u = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const n = () => { let x = 0, y = 0; while (x === 0) x = u(); y = u(); return Math.sqrt(-2 * Math.log(x)) * Math.cos(2 * Math.PI * y); };
+    return { u, n, uni: (lo, hi) => lo + (hi - lo) * u(), int: hi => Math.floor(u() * hi) };
+  }
+
+  // Flat-array spatial grid for fast neighbour queries
+  const LO = -200, SPAN = 400;
+  class Grid {
+    constructor(cell) { this.c = cell; this.nc = Math.ceil(SPAN / cell); this.head = new Int32Array(this.nc * this.nc); this.next = new Int32Array(4096); this.bd = new Float64Array(16); this.bj = new Int32Array(16); }
+    cx(v) { let k = Math.floor((v - LO) / this.c); return k < 0 ? 0 : k >= this.nc ? this.nc - 1 : k; }
+    build(ids, X, Y) {
+      this.head.fill(-1);
+      if (this.next.length < X.length) this.next = new Int32Array(X.length * 2);
+      for (const i of ids) { const k = this.cx(X[i]) * this.nc + this.cx(Y[i]); this.next[i] = this.head[k]; this.head[k] = i; }
+    }
+    // k nearest within rmax; fills bd/bj sorted ascending, returns count
+    knn(x, y, k, rmax, X, Y, skip) {
+      const c = this.c, cx = this.cx(x), cy = this.cx(y), R = Math.ceil(rmax / c) + 1, bd = this.bd, bj = this.bj, nc = this.nc;
+      let cnt = 0;
+      for (let r = 0; r <= R; r++) {
+        const x0 = cx - r, x1 = cx + r, y0 = cy - r, y1 = cy + r;
+        for (let ix = x0; ix <= x1; ix++) {
+          if (ix < 0 || ix >= nc) continue;
+          const edge = ix === x0 || ix === x1;
+          for (let iy = y0; iy <= y1; iy += edge ? 1 : (y1 - y0 || 1)) {
+            if (iy >= 0 && iy < nc) {
+              for (let j = this.head[ix * nc + iy]; j !== -1; j = this.next[j]) {
+                if (j === skip) continue;
+                const dx = X[j] - x, dy = Y[j] - y, d = Math.sqrt(dx * dx + dy * dy);
+                if (d >= rmax) continue;
+                if (cnt < k) { let p = cnt++; while (p > 0 && bd[p - 1] > d) { bd[p] = bd[p - 1]; bj[p] = bj[p - 1]; p--; } bd[p] = d; bj[p] = j; }
+                else if (d < bd[k - 1]) { let p = k - 1; while (p > 0 && bd[p - 1] > d) { bd[p] = bd[p - 1]; bj[p] = bj[p - 1]; p--; } bd[p] = d; bj[p] = j; }
+              }
+            }
+            if (y1 === y0) break;
+          }
+        }
+        if (cnt >= k && bd[k - 1] <= r * c) break;
+      }
+      return cnt;
+    }
+  }
+
+  function create(opts, seed) {
+    const o = Object.assign({ front: 40, men: 800, rq: 0.85, nocav: false, cavLo: 400, cavHi: 550, haltX: null }, opts);
+    const R = rng(seed);
+    const X = [], Y = [], side = [], kind = [], qual = [];
+    const add = (x, y, s, k, q) => { X.push(x); Y.push(y); side.push(s); kind.push(k); qual.push(q); };
+    const deep = o.front, depth = Math.max(1, Math.round(o.men / deep));
+    for (let i = 0; i < deep; i++) for (let j = 0; j < depth; j++) add(19 - j, -deep / 2 + i, 0, K_RINF, o.rq);
+    for (let i = 0; i < 44; i++) { const y = -22 + i + 0.5, bulge = 6 * (1 - (y / 22) ** 2); for (let j = 0; j < 5; j++) add(29 - bulge + j, y, 1, K_CENTRE, 0.9); }
+    for (const s of [-1, 1]) for (let i = 0; i < 5; i++) for (let j = 0; j < 10; j++) add(31 + j, s * (23 + i), 1, K_LIB, 1.2);
+    for (let i = 0; i < X.length; i++) { X[i] += R.n() * 0.05; Y[i] += R.n() * 0.05; }
+    const n0 = X.length;
+    const st = {
+      o, R, X, Y, side, kind, qual, n: n0,
+      hp: new Array(n0).fill(1), mor: Array.from({ length: n0 }, () => R.uni(0.9, 1.1)),
+      alive: new Array(n0).fill(true), routed: new Array(n0).fill(false), escaped: new Array(n0).fill(false),
+      libGo: false, cavT: o.nocav ? null : Math.floor(R.uni(o.cavLo, o.cavHi)), t: 0, endT: null, done: false,
+      romeTotal: side.filter(s => s === 0).length, contact: [], lastContact: 0,
+      g2: [new Grid(3), new Grid(3)], gc: new Grid(1), gs: new Grid(2.5), gq: new Grid(3)
+    };
+    return st;
+  }
+
+  function step(st) {
+    if (st.done) return;
+    const { o, R, X, Y, side, kind, qual } = st;
+    let n = st.n; const t = st.t;
+    // cavalry arrives behind the Roman rear
+    if (st.cavT !== null && t === st.cavT) {
+      let xmin = Infinity, ylo = Infinity, yhi = -Infinity, any = false;
+      for (let i = 0; i < n; i++) if (st.alive[i] && side[i] === 0 && !st.routed[i]) { any = true; xmin = Math.min(xmin, X[i]); ylo = Math.min(ylo, Y[i]); yhi = Math.max(yhi, Y[i]); }
+      if (any) {
+        const rx = xmin - 3;
+        for (let k = 0; k < 100; k++) {
+          X.push(rx - (k % 2)); Y.push(ylo - 4 + (yhi + 8 - ylo) * k / 99); side.push(1); kind.push(K_CAV); qual.push(1.3);
+          st.hp.push(1); st.mor.push(1.1); st.alive.push(true); st.routed.push(false); st.escaped.push(false);
+        }
+        n += 100; st.n = n;
+      }
+    }
+    const act = [], sets = [[], []];
+    for (let i = 0; i < n; i++) if (st.alive[i] && !st.escaped[i]) { act.push(i); sets[side[i]].push(i); }
+    if (!sets[0].length || !sets[1].length) { st.done = true; return; }
+    const grids = st.g2; grids[0].build(sets[0], X, Y); grids[1].build(sets[1], X, Y);
+    const VX = new Float64Array(n), VY = new Float64Array(n), dmg = new Float64Array(n), near = new Float64Array(n);
+    const giving = new Uint8Array(n), sur = new Uint8Array(n);
+    for (const s of [0, 1]) {
+      const me = sets[s], g = grids[1 - s];
+      for (let meIdx = 0; meIdx < me.length; meIdx++) {
+        const i = me[meIdx];
+        const cnt = g.knn(X[i], Y[i], 6, SENSE, X, Y, -1), BD = g.bd, BJ = g.bj;
+        const has = cnt > 0, dn = has ? BD[0] : Infinity;
+        let dx = 0, dy = 0;
+        if (has) { dx = X[BJ[0]] - X[i]; dy = Y[BJ[0]] - Y[i]; const l = Math.hypot(dx, dy) + 1e-9; dx /= l; dy /= l; }
+        let nreach = 0, nc = 0; for (let q = 0; q < cnt; q++) { if (BD[q] < REACH) nreach++; if (BD[q] < 1.7) nc++; }
+        near[i] = nc;
+        let su = false;
+        if (has && BD[0] < 1.7) for (let k = 1; k < cnt; k++) if (BD[k] < 1.7) {
+          let vx = X[BJ[k]] - X[i], vy = Y[BJ[k]] - Y[i]; const l = Math.hypot(vx, vy) + 1e-9;
+          if ((vx / l) * dx + (vy / l) * dy < -0.3) { su = true; break; }
+        }
+        sur[i] = su ? 1 : 0;
+        const rt = st.routed[i], sp = kind[i] === K_CAV ? 0.12 : 0.06, fight = nreach > 0 && !rt;
+        let mx = dx * sp, my = dy * sp;
+        if (s === 0) {
+          if (!has) { mx = sp; my = 0; }
+          if (o.haltX !== null && X[i] > o.haltX && !fight) mx = Math.min(mx, 0);
+          // As in the episode's code: men in contact keep pressing forward (only the first two in the list hold still)
+          if (meIdx < 2) { mx = 0; my = 0; }
+        } else {
+          const cen = kind[i] === K_CENTRE;
+          if (cen && fight && X[i] < 41 && !rt) { mx = 0.035; my = 0; giving[i] = 1; }
+          if (kind[i] === K_LIB && !st.libGo) { mx = 0; my = 0; }
+          if (meIdx === 0) { mx = 0; my = 0; }
+          if (fight && !(cen && X[i] < 41)) { mx = 0; my = 0; }
+        }
+        if (rt) {
+          let fx = -dx + (s === 0 ? -1 : 1), fy = -dy; const l = Math.hypot(fx, fy) + 1e-9; mx = fx / l * 0.08; my = fy / l * 0.08;
+        }
+        VX[i] = mx; VY[i] = my;
+        if (fight) {
+          const tg = BJ[R.int(Math.max(nreach, 1))];
+          let b = BASE * qual[i] * R.uni(0.5, 1.5);
+          const ddx = X[i] - X[tg], ddy = Y[i] - Y[tg], facing = side[tg] === 0 ? 1 : -1;
+          const rear = ddx * facing < -0.3, flank = Math.abs(ddy) > Math.abs(ddx) && !rear;
+          b *= rear ? REAR : flank ? FLANK : 1;
+          dmg[tg] += b;
+        }
+        let drain = 0.0012 * Math.min(nc, 4) + 0.006 * (su ? 1 : 0);
+        if (s === 1 && kind[i] === K_CENTRE) drain *= 0.3;
+        st.mor[i] -= drain;
+        if (!has || dn > 4) st.mor[i] = Math.min(st.mor[i] + 0.0008, 1.1);
+      }
+    }
+    for (const i of act) {
+      let m = 1;
+      if (sur[i]) m *= 1.5;
+      if (st.routed[i]) m *= 4;
+      if (giving[i]) m *= 0.3;
+      if (near[i] >= 3) m *= 1.25;
+      const tk = dmg[i] * m; st.hp[i] -= tk; st.mor[i] -= tk * 3;
+      if (st.hp[i] <= 0) st.alive[i] = false;
+      else if (st.mor[i] < 0.25) st.routed[i] = true;
+    }
+    for (const s of [0, 1]) {
+      const ids = []; for (let i = 0; i < n; i++) if (st.alive[i] && !st.escaped[i] && side[i] === s) ids.push(i);
+      if (ids.length < 2) continue;
+      st.gs.build(ids, X, Y);
+      const dm = [];
+      for (const i of ids) {
+        const cnt = st.gs.knn(X[i], Y[i], 8, 2.5, X, Y, i);
+        if (!cnt) { dm.push(0); continue; }
+        let r = 0; for (let q = 0; q < cnt; q++) if (st.routed[st.gs.bj[q]]) r++;
+        dm.push(CONTAGION * r / cnt);
+      }
+      ids.forEach((i, k) => { st.mor[i] -= dm[k]; });
+    }
+    if (st.cavT !== null && t > st.cavT + 40) for (let i = 0; i < n; i++) if (st.alive[i] && side[i] === 0) st.mor[i] -= TRAPPED;
+    for (const s of [0, 1]) {
+      let tot = 0, hpa = 0; for (let i = 0; i < n; i++) if (side[i] === s) { tot++; if (st.alive[i]) hpa += st.hp[i]; }
+      if ((tot - hpa) / tot > 0.4) for (let i = 0; i < n; i++) if (side[i] === s && st.alive[i]) st.mor[i] -= 0.0015;
+    }
+    if (!st.libGo) { for (let i = 0; i < n; i++) if (st.alive[i] && side[i] === 0 && !st.routed[i] && X[i] > 28) { st.libGo = true; break; } }
+    for (let i = 0; i < n; i++) { X[i] += VX[i]; Y[i] += VY[i]; }
+    // crowding: dots cannot overlap
+    const aidx = []; for (let i = 0; i < n; i++) if (st.alive[i] && !st.escaped[i]) aidx.push(i);
+    st.gc.build(aidx, X, Y);
+    const PX = new Float64Array(n), PY = new Float64Array(n);
+    const gc = st.gc;
+    for (const i of aidx) {
+      const cx = gc.cx(X[i]), cy = gc.cx(Y[i]);
+      for (let ix = cx - 1; ix <= cx + 1; ix++) for (let iy = cy - 1; iy <= cy + 1; iy++) {
+        if (ix < 0 || iy < 0 || ix >= gc.nc || iy >= gc.nc) continue;
+        for (let j = gc.head[ix * gc.nc + iy]; j !== -1; j = gc.next[j]) {
+          if (j <= i) continue;
+          const dx = X[j] - X[i], dy = Y[j] - Y[i], dl = Math.hypot(dx, dy) + 1e-9;
+          if (dl >= CROWD) continue;
+          const f = (CROWD - dl) / 2 / dl * 0.8;
+          PX[i] -= f * dx; PY[i] -= f * dy; PX[j] += f * dx; PY[j] += f * dy;
+        }
+      }
+    }
+    for (const i of aidx) { X[i] += PX[i]; Y[i] += PY[i]; }
+    for (let i = 0; i < n; i++) if (st.alive[i] && side[i] === 0 && st.routed[i] && (X[i] < -25 || Math.abs(Y[i]) > 70)) st.escaped[i] = true;
+    // share of fighting Romans actually within reach of an enemy
+    const ca = []; for (let i = 0; i < n; i++) if (side[i] === 1 && st.alive[i]) ca.push(i);
+    let ract = 0, rin = 0;
+    if (ca.length) {
+      const gq = st.gq; gq.build(ca, X, Y);
+      for (let i = 0; i < n; i++) if (st.alive[i] && side[i] === 0 && !st.routed[i] && !st.escaped[i]) {
+        ract++; if (gq.knn(X[i], Y[i], 1, REACH, X, Y, -1)) rin++;
+      }
+    }
+    st.lastContact = ract ? rin / ract : 0; st.contact.push(st.lastContact);
+    let ctot = 0, cact = 0; for (let i = 0; i < n; i++) if (side[i] === 1) { ctot++; if (st.alive[i] && !st.routed[i]) cact++; }
+    if (ract < 0.03 * st.romeTotal || cact < 0.03 * ctot) { if (st.endT === null) st.endT = t; if (t - st.endT > 600) st.done = true; }
+    else st.endT = null;
+    st.t = t + 1;
+    if (st.t >= 2600) st.done = true;
+  }
+
+  function stats(st) {
+    const { n, side, kind } = st;
+    let rN = 0, rLost = 0, rAct = 0, rEsc = 0, iN = 0, iAct = 0, cN = 0, cDead = 0;
+    for (let i = 0; i < n; i++) {
+      if (side[i] === 0) {
+        rN++; rLost += 1 - Math.min(Math.max(st.hp[i], 0), 1);
+        if (st.alive[i] && !st.routed[i] && !st.escaped[i]) rAct++;
+        if (st.escaped[i]) rEsc++;
+      } else {
+        cN++; if (!st.alive[i]) cDead++;
+        if (kind[i] !== K_CAV) { iN++; if (st.alive[i] && !st.routed[i]) iAct++; }
+      }
+    }
+    const c = st.contact.slice(150, 900);
+    return {
+      t: st.t, romeLost: rLost / rN, romeFighting: rAct / rN, romeEscaped: rEsc / rN,
+      hannibalInfFighting: iN ? iAct / iN : 0, hannibalLost: cDead / cN,
+      contactNow: st.lastContact, contactMean: c.length ? c.reduce((a, b) => a + b, 0) / c.length : 0,
+      hannibalBroke: iN ? iAct / iN < 0.05 : false, cavArrived: st.cavT !== null && st.t > st.cavT, cavT: st.cavT
+    };
+  }
+
+  function runToEnd(opts, seed) { const st = create(opts, seed); while (!st.done) step(st); return stats(st); }
+
+  return { create, step, stats, runToEnd, K_RINF, K_CENTRE, K_LIB, K_CAV };
+})();
+if (typeof module !== 'undefined') module.exports = CannaeEngine;
+
+</script>
 <script>
-{
-  const cv = document.getElementById('sim'), cx = cv.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ring = [0,22.5,45,67.5,90,112.5,135,225,247.5,270,292.5,315,337.5].map(a => a * Math.PI / 180);
-  const block = []; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) block.push([i, j]);
-  let W = 0, D = 1;
-  const size = () => { D = devicePixelRatio || 1; W = cv.clientWidth; cv.width = W * D; cv.height = W * D; };
-  const ro = new ResizeObserver(size); ro.observe(cv); size();
-  const ease = t => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
-  const dot = (x, y, r, c, a) => { cx.globalAlpha = a; cx.fillStyle = c; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); };
-  const draw = ms => {
-    const t = reduce ? 5 : (ms / 1000) % 9;
-    cx.setTransform(D, 0, 0, D, 0, 0); cx.clearRect(0, 0, W, W);
-    const c = W / 2, R = W * 0.3, r = W * 0.03, g = W * 0.07;
-    const fade = t > 7.6 ? 1 - ease((t - 7.6) / 1.2) : 1;
-    const march = ease(t / 2.2);
-    block.forEach(([i, j]) => dot(c + i * g - (1 - march) * W * 0.55, c + j * g, r, '#160F0C', fade * Math.min(1, t / 0.4 + 0.2)));
-    ring.forEach((a, k) => {
-      const p = ease((t - 1.6 - k * 0.04) / 2.4);
-      const rr = R * (1 + (1 - p) * 0.9), aa = a + (1 - p) * (a < Math.PI ? 0.6 : -0.6);
-      dot(c + Math.cos(aa) * rr, c + Math.sin(aa) * rr, r, '#F1E6D2', fade * Math.min(1, p * 1.6));
-    });
-    cx.globalAlpha = 1;
-    if (!reduce) requestAnimationFrame(draw);
+(() => {
+  const E = CannaeEngine;
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString('en-GB');
+  const PRESETS = {
+    history: { front: 40, men: 800, rq: 0.85, cav: 'ride', cavt: 1, chase: 'chase' },
+    fix1: { front: 80, men: 800, rq: 0.85, cav: 'ride', cavt: 1, chase: 'chase' },
+    fix2: { front: 40, men: 800, rq: 0.85, cav: 'ride', cavt: 1, chase: 'halt' },
+    fix3: { front: 40, men: 800, rq: 0.85, cav: 'held', cavt: 1, chase: 'chase' },
+    fix13: { front: 80, men: 800, rq: 0.85, cav: 'held', cavt: 1, chase: 'chase' }
   };
-  requestAnimationFrame(draw);
-}
+  const CAVT = [[250, 350, 'Early'], [400, 550, 'As at Cannae'], [700, 850, 'Late']];
+  const S = Object.assign({}, PRESETS.history, { seed: 1001, speed: 4 });
+
+  // read settings from the link, so battles can be shared
+  const q = new URLSearchParams(location.search);
+  if (q.has('front')) S.front = Math.min(100, Math.max(20, +q.get('front') || 40));
+  if (q.has('men')) S.men = Math.min(1000, Math.max(500, +q.get('men') || 800));
+  if (q.has('rq')) S.rq = Math.min(1.2, Math.max(0.6, +q.get('rq') || 0.85));
+  if (q.get('cav') === 'held') S.cav = 'held';
+  if (q.has('cavt')) S.cavt = Math.min(2, Math.max(0, +q.get('cavt') || 0));
+  if (q.get('chase') === 'halt') S.chase = 'halt';
+  if (q.has('seed')) S.seed = Math.max(1, Math.floor(+q.get('seed') || 1001));
+
+  const opts = () => ({ front: S.front, men: S.men, rq: S.rq, nocav: S.cav === 'held', cavLo: CAVT[S.cavt][0], cavHi: CAVT[S.cavt][1], haltX: S.chase === 'halt' ? 26 : null });
+
+  // ---------- UI sync ----------
+  const ui = () => {
+    $('front').value = S.front; $('men').value = S.men; $('rq').value = S.rq; $('cavt').value = S.cavt;
+    const deep = Math.max(1, Math.round(S.men / S.front));
+    $('vFront').textContent = `${S.front} dots wide, ${deep} deep`;
+    $('vMen').textContent = fmt(S.men * 100) + ' men';
+    $('vRq').textContent = S.rq.toFixed(2) + (Math.abs(S.rq - 0.85) < 1e-6 ? ' · as in the video' : '');
+    $('vCavt').textContent = CAVT[S.cavt][2];
+    $('timingBox').style.display = S.cav === 'held' ? 'none' : '';
+    document.querySelectorAll('[data-cav]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cav === S.cav));
+    document.querySelectorAll('[data-chase]').forEach(b => b.setAttribute('aria-pressed', b.dataset.chase === S.chase));
+    document.querySelectorAll('[data-speed]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.speed === S.speed));
+    let match = null;
+    for (const [k, p] of Object.entries(PRESETS)) if (p.front === S.front && p.men === S.men && Math.abs(p.rq - S.rq) < 1e-6 && p.cav === S.cav && p.chase === S.chase && (S.cav === 'held' || p.cavt === S.cavt)) match = k;
+    document.querySelectorAll('.presets [data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === match));
+    $('vSeed').textContent = '#' + S.seed;
+  };
+
+  // ---------- drawing ----------
+  const cv = $('cv'), cx = cv.getContext('2d');
+  let W = 0, H = 0, D = 1, bg = null;
+  const VIEW = { x0: -42, x1: 86 }; // world units shown left to right
+  let sc = 1, ox = 0, oy = 0;
+  const toS = (x, y) => [ox + (x - VIEW.x0) * sc, oy - y * sc];
+  const resize = () => {
+    D = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+    const narrow = W < 600; VIEW.x0 = narrow ? -30 : -40; VIEW.x1 = narrow ? 62 : 80;
+    sc = W / (VIEW.x1 - VIEW.x0); ox = 0; oy = H / 2;
+    bg = document.createElement('canvas'); bg.width = cv.width; bg.height = cv.height;
+    const g = bg.getContext('2d'); g.scale(D, D);
+    const grd = g.createRadialGradient(W * 0.5, H * 0.45, 10, W * 0.5, H * 0.5, W * 0.75);
+    grd.addColorStop(0, '#3a2419'); grd.addColorStop(1, '#1b110d');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    // faint contour lines
+    g.strokeStyle = 'rgba(235,211,198,0.06)'; g.lineWidth = 1;
+    for (let k = 0; k < 9; k++) {
+      g.beginPath();
+      for (let x = VIEW.x0; x <= VIEW.x1; x += 1) {
+        const y = 52 - k * 7 + 3 * Math.sin(x / 17 + k) + 1.6 * Math.sin(x / 7 + k * 2);
+        const [sx, sy] = toS(x, y); x === VIEW.x0 ? g.moveTo(sx, sy) : g.lineTo(sx, sy);
+      }
+      g.stroke();
+    }
+    draw();
+  };
+
+  const COL = { rome: '#F1E6D2', han: '#B42A1B', hanHi: '#D2513C' };
+  let st = null;
+  const draw = () => {
+    if (!bg) return;
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(bg, 0, 0);
+    cx.setTransform(D, 0, 0, D, 0, 0);
+    if (!st) return;
+    const r = Math.max(1.4, sc * 0.42);
+    const pass = (wantRouted) => {
+      for (let i = 0; i < st.n; i++) {
+        if (!st.alive[i] || st.escaped[i] || st.routed[i] !== wantRouted) continue;
+        const [x, y] = toS(st.X[i], st.Y[i]);
+        if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue;
+        cx.globalAlpha = wantRouted ? 0.3 : 1;
+        cx.fillStyle = st.side[i] === 0 ? COL.rome : COL.han;
+        cx.beginPath(); cx.arc(x, y, r, 0, 6.2832); cx.fill();
+      }
+    };
+    pass(true); pass(false); cx.globalAlpha = 1;
+  };
+
+  // ---------- live battle ----------
+  let playing = false, raf = 0, finished = false;
+  const setBanner = (t) => { const b = $('banner'); b.textContent = t || ''; b.classList.toggle('on', !!t); };
+  const pct = v => Math.round(v * 100) + '%';
+  const readout = () => {
+    const s = E.stats(st);
+    $('sLost').textContent = pct(s.romeLost); $('bLost').style.width = pct(s.romeLost);
+    $('sReach').textContent = pct(s.contactNow); $('bReach').style.width = pct(s.contactNow);
+    $('sHan').textContent = pct(s.hannibalInfFighting); $('bHan').style.width = pct(s.hannibalInfFighting);
+    $('sCav').textContent = S.cav === 'held' ? 'Held off by Rome' : (s.cavArrived ? 'Behind the Romans' : 'Out on the wings');
+    $('clock').textContent = st.t === 0 ? 'Ready' : `Turn ${fmt(st.t)}`;
+    return s;
+  };
+  const reset = () => {
+    cancelAnimationFrame(raf); playing = false; finished = false;
+    st = E.create(opts(), S.seed); setBanner(''); $('playTxt').textContent = 'Fight';
+    readout(); draw();
+  };
+  const finish = () => {
+    finished = true; playing = false; $('playTxt').textContent = 'Fight again';
+    const s = readout();
+    const verdict = s.hannibalBroke ? "Hannibal's army broke." : (s.romeLost > 0.5 ? "The trap held. Another Cannae." : "Rome survived, but Hannibal's army held.");
+    setBanner(`Rome lost ${pct(s.romeLost)} of its infantry. ${verdict}`);
+  };
+  const loop = () => {
+    if (!playing) return;
+    const t0 = performance.now();
+    const budget = S.speed >= 16 ? 26 : 14;
+    let n = 0;
+    while (!st.done && n < S.speed && performance.now() - t0 < budget) { E.step(st); n++; }
+    draw(); readout();
+    if (st.done) { finish(); return; }
+    raf = requestAnimationFrame(loop);
+  };
+  $('play').addEventListener('click', () => {
+    if (finished) { S.seed++; ui(); reset(); }
+    playing = !playing; $('playTxt').textContent = playing ? 'Pause' : 'Fight';
+    if (playing) raf = requestAnimationFrame(loop);
+  });
+  $('restart').addEventListener('click', reset);
+  document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => { S.speed = +b.dataset.speed; ui(); }));
+
+  const changed = () => { ui(); reset(); clearBatch(); };
+  $('front').addEventListener('input', e => { S.front = +e.target.value; changed(); });
+  $('men').addEventListener('input', e => { S.men = +e.target.value; changed(); });
+  $('rq').addEventListener('input', e => { S.rq = +e.target.value; changed(); });
+  $('cavt').addEventListener('input', e => { S.cavt = +e.target.value; changed(); });
+  document.querySelectorAll('[data-cav]').forEach(b => b.addEventListener('click', () => { S.cav = b.dataset.cav; changed(); }));
+  document.querySelectorAll('[data-chase]').forEach(b => b.addEventListener('click', () => { S.chase = b.dataset.chase; changed(); }));
+  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => {
+    Object.assign(S, PRESETS[b.dataset.p]); changed();
+    if (b.classList.contains('card')) $('lab').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  $('dice').addEventListener('click', () => { S.seed = 1000 + Math.floor(Math.random() * 90000); changed(); });
+  $('share').addEventListener('click', async () => {
+    const p = new URLSearchParams({ front: S.front, men: S.men, rq: S.rq, cav: S.cav, cavt: S.cavt, chase: S.chase, seed: S.seed });
+    const url = `${location.origin}${location.pathname}?${p}`;
+    history.replaceState(null, '', `?${p}`);
+    try { await navigator.clipboard.writeText(url); $('share').textContent = 'Link copied'; } catch { $('share').textContent = 'Link is in the address bar'; }
+    setTimeout(() => { $('share').textContent = 'Copy link to this battle'; }, 2200);
+  });
+
+  // ---------- 20 battles in a background worker ----------
+  let worker = null;
+  const clearBatch = () => {
+    if (worker) { worker.terminate(); worker = null; $('runBatch').disabled = false; }
+    $('strip').innerHTML = ''; $('bres').textContent = ''; $('bstatus').textContent = ''; $('bprog').style.width = '0';
+  };
+  const VIDEO = { history: 0.69, fix1: 0.71, fix2: 0.68, fix3: 0.33, fix13: 0.29 };
+  const NAMES = { history: 'what happened', fix1: 'Fix 1', fix2: 'Fix 2', fix3: 'Fix 3', fix13: 'Fixes 1 + 3' };
+  const drawStrip = (res, ref) => {
+    const strip = $('strip'); strip.innerHTML = '';
+    for (const v of [0, 0.25, 0.5, 0.75, 1]) { const t = document.createElement('span'); t.className = 'tick'; t.style.left = (v * 100) + '%'; t.textContent = Math.round(v * 100) + '%'; strip.appendChild(t); }
+    if (ref) { const r = document.createElement('div'); r.className = 'ref'; r.style.left = (ref.v * 100) + '%'; r.innerHTML = `<span>Video: ${Math.round(ref.v * 100)}%</span>`; strip.appendChild(r); }
+    const bins = {};
+    for (const s of res) {
+      const b = Math.round(s.romeLost * 50); bins[b] = (bins[b] || 0) + 1;
+      const d = document.createElement('div'); d.className = 'dot';
+      d.style.left = (s.romeLost * 100) + '%'; d.style.bottom = ((bins[b] - 1) * 13 + 2) + 'px';
+      if (s.hannibalBroke) d.style.background = '#B42A1B';
+      strip.appendChild(d);
+    }
+  };
+  $('runBatch').addEventListener('click', () => {
+    clearBatch();
+    const src = document.getElementById('engine-src').textContent;
+    const code = src + `\nonmessage = e => { const { opts, seeds } = e.data; for (const s of seeds) { const r = CannaeEngine.runToEnd(opts, s); postMessage(r); } };`;
+    worker = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+    const N = 20, res = [], base = S.seed;
+    $('runBatch').disabled = true; $('bstatus').textContent = 'Fighting…';
+    const key = document.querySelector('.presets [aria-pressed=true]')?.dataset.p;
+    const ref = key ? { v: VIDEO[key] } : null;
+    worker.onmessage = e => {
+      res.push(e.data); $('bprog').style.width = (res.length / N * 100) + '%';
+      $('bstatus').textContent = `${res.length} of ${N}`;
+      drawStrip(res, ref);
+      if (res.length === N) {
+        worker.terminate(); worker = null; $('runBatch').disabled = false; $('bstatus').textContent = 'Done';
+        const sorted = res.map(r => r.romeLost).sort((a, b) => a - b), mid = (sorted[9] + sorted[10]) / 2;
+        const broke = res.filter(r => r.hannibalBroke).length;
+        let txt = `Middle result: Rome lost <b>${pct(mid)}</b> of its infantry. Hannibal's army broke in <b>${broke} of ${N}</b> battles (red dots).`;
+        if (key) txt += ` The video found ${pct(VIDEO[key])} for ${NAMES[key]} across 60 battles.`;
+        else txt += ` Compare: the video's best fix, holding the wings, got Rome down to about 33%.`;
+        $('bres').innerHTML = txt;
+      }
+    };
+    worker.postMessage({ opts: opts(), seeds: Array.from({ length: N }, (_, i) => base + i) });
+  });
+
+  new ResizeObserver(resize).observe(cv);
+  ui(); reset(); resize();
+})();
 </script>
 </body>
 </html>
