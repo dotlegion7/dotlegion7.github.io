@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break the line at Thermopylae · Dotlegion</title>
+<meta name="description" content="Play the Thermopylae simulation from Dotlegion's second episode. Widen the pass, strip the Greek armour, stop the rotation, give Xerxes 5 million men, and see if anything breaks the line.">
+<meta name="theme-color" content="#6E1B12">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://dotlegion.co.uk/thermopylae/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Break the line at Thermopylae · Dotlegion">
+<meta property="og:description" content="7,000 Greeks, a pass 15 metres wide, and as many Persians as you like. Can you break the line?">
+<meta property="og:url" content="https://dotlegion.co.uk/thermopylae/">
+<meta property="og:image" content="https://dotlegion.co.uk/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&display=swap">
+<style>
+:root{color-scheme:dark;--red:#6E1B12;--red2:#842318;--deep:#1E1513;--bone:#F1E6D2;--black:#160F0C;--dusk:#EBD3C6;--bright:#B42A1B;--line:rgba(241,230,210,.14);--max:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--bone);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.wm{font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.wm i{display:inline-block;width:.44em;height:.44em;border-radius:50%;background:currentColor;margin:0 .1em;vertical-align:.05em}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+header{padding:18px 0;background:var(--red)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px}
+.brand svg{width:32px;height:32px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{font-weight:500;text-decoration:none;padding:9px 14px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center}
+nav a:hover{background:rgba(241,230,210,.1)}
+nav .yt{background:var(--bone);color:var(--black);font-weight:800}
+@media(max-width:600px){nav a.opt{display:none}}
+.intro{background:var(--red);padding:26px 0 34px}
+.intro .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dusk);font-weight:500}
+.intro h1{font-size:clamp(34px,4.6vw,56px);margin-top:8px}
+.intro p{color:var(--dusk);max-width:62ch;margin-top:12px;font-size:17px}
+.watch{display:inline-flex;align-items:center;gap:10px;padding:0 20px;min-height:46px;border-radius:999px;border:2px solid rgba(241,230,210,.55);text-decoration:none;font-weight:800}
+.watch:hover{border-color:var(--bone)}
+.lab{padding:28px 0 64px}
+.lab .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+@media(max-width:980px){.lab .wrap{grid-template-columns:minmax(0,1fr)}}
+.field{position:relative;background:#1A1411;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:12px}
+.sun{background:rgba(22,15,12,.62);border-radius:14px;padding:8px 14px 10px;text-align:center;width:min(250px,42%)}
+.sun canvas{width:100%;height:auto;display:block}
+.clock{font-weight:800;font-size:clamp(22px,3vw,34px);line-height:1;margin-top:-6px}
+.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dusk);opacity:.8}
+.stand{background:rgba(22,15,12,.62);border-radius:14px;padding:10px 16px;text-align:right}
+.stand .big{font-weight:800;font-size:clamp(24px,3.4vw,40px);line-height:1.05}
+.banner{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);background:rgba(22,15,12,.86);border:1px solid var(--line);border-radius:14px;padding:12px 20px;font-weight:800;font-size:clamp(16px,2.2vw,24px);text-align:center;max-width:90%}
+.banner.red{border-color:var(--bright)}
+.banner.gold{border-color:#E0A84A}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dusk)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.bar button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:rgba(241,230,210,.06);cursor:pointer;font-weight:500}
+.bar button.primary{background:var(--bone);color:var(--black);font-weight:800;border:0}
+.bar select,.runno input{background:var(--black);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px}
+.runno input{width:84px}
+.spd,.runno{color:var(--dusk);font-size:14px}
+.panel{background:#24191A;border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h2{font-size:24px}
+.note{color:var(--dusk);font-size:14px;margin:6px 0 14px}
+.tg label{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;align-items:center}
+.tg input{width:20px;height:20px;accent-color:#B42A1B;grid-row:span 2}
+.tg span{grid-column:2;font-size:13px;color:var(--dusk)}
+.sl{padding:12px 0;border-top:1px solid var(--line)}
+.sl label{display:flex;justify-content:space-between}
+.sl input{width:100%;accent-color:#E0A84A;margin-top:8px}
+.hint{display:block;font-size:12px;color:var(--dusk);margin-top:4px}
+.my{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.my h3{font-size:16px}
+.my ol{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--dusk);max-height:220px;overflow:auto}
+.my li b{color:var(--bone)}
+.my .empty{list-style:none;margin-left:-20px}
+.info{padding:56px 0;background:#1A1210}
+.info h2,.how h2{font-size:clamp(26px,3vw,36px)}
+.lead{color:var(--dusk);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.card{background:#24191A;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--dusk)}
+.card b{color:var(--bone);font-size:16px}
+.card .n{font-size:34px;font-weight:800;color:#E0A84A}
+.how{padding:56px 0 72px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:18px;color:var(--dusk)}
+footer{padding:28px 0;border-top:1px solid var(--line);font-size:14px;color:var(--dusk)}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+@media(max-width:600px){.field{aspect-ratio:4/5}.sun{width:48%;padding:6px 8px}.stand{padding:8px 10px}.legend{font-size:10px;gap:8px}}
+
+.pass-hud{background:rgba(22,15,12,.62);border-radius:14px;padding:10px 16px}
+.pass-hud .big{font-weight:800;font-size:clamp(22px,3vw,34px);line-height:1.05}
+.prog{height:4px;background:rgba(241,230,210,.12);border-radius:4px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#E0A84A}
+.sl select{width:100%;margin-top:8px;background:var(--black);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="mark" viewBox="36 36 128 128">
+<g fill="#E2CDA0"><circle cx="54.6" cy="100.0" r="2.18" opacity="0.3"/><circle cx="57.5" cy="84.0" r="2.77" opacity="0.43"/><circle cx="65.8" cy="70.0" r="3.28" opacity="0.53"/><circle cx="78.6" cy="59.9" r="3.76" opacity="0.62"/><circle cx="94.1" cy="54.9" r="4.23" opacity="0.7"/><circle cx="110.3" cy="55.7" r="4.69" opacity="0.78"/><circle cx="125.2" cy="62.2" r="5.14" opacity="0.86"/><circle cx="136.9" cy="73.5" r="5.58" opacity="0.93"/><circle cx="143.9" cy="88.2" r="6.02"/><circle cx="57.5" cy="116.0" r="2.77" opacity="0.43"/><circle cx="65.8" cy="130.0" r="3.28" opacity="0.53"/><circle cx="78.6" cy="140.1" r="3.76" opacity="0.62"/><circle cx="94.1" cy="145.1" r="4.23" opacity="0.7"/><circle cx="110.3" cy="144.3" r="4.69" opacity="0.78"/><circle cx="125.2" cy="137.8" r="5.14" opacity="0.86"/><circle cx="136.9" cy="126.5" r="5.58" opacity="0.93"/><circle cx="143.9" cy="111.8" r="6.02"/></g>
+<g fill="#140C0A"><circle cx="88.7" cy="88.7" r="3.97"/><circle cx="100.0" cy="88.7" r="3.97"/><circle cx="111.3" cy="88.7" r="3.97"/><circle cx="88.7" cy="100.0" r="3.97"/><circle cx="100.0" cy="100.0" r="3.97"/><circle cx="111.3" cy="100.0" r="3.97"/><circle cx="88.7" cy="111.3" r="3.97"/><circle cx="100.0" cy="111.3" r="3.97"/><circle cx="111.3" cy="111.3" r="3.97"/></g>
+</symbol>
+</svg>
+<header>
+<div class="wrap">
+<a class="brand wm" href="/" aria-label="Dotlegion home"><svg aria-hidden="true"><use href="#mark" width="100%" height="100%"/></svg><span>d<i></i>tlegion</span></a>
+<nav aria-label="Main">
+<a class="opt" href="#results">What the video found</a>
+<a class="opt" href="#how">How it works</a>
+<a class="yt" href="https://www.youtube.com/@DotLegion?sub_confirmation=1">Subscribe</a>
+</nav>
+</div>
+</header>
+<section class="intro">
+<div class="wrap">
+<div>
+<div class="kicker">Episode 2 · Thermopylae, 480 BC</div>
+<h1>Break the line at Thermopylae</h1>
+<p>7,000 Greeks hold a pass between the cliffs and the sea. Xerxes can send as many men as you like. Widen the pass, strip the armour, stop the Greeks taking turns, and see if anything gets through in 3 days.</p>
+</div>
+<a class="watch" href="https://youtu.be/9NLcCKn9GIY">▶ Watch the episode</a>
+</div>
+</section>
+
+<section class="lab">
+<div class="wrap">
+<div class="stagecol">
+<div class="field" id="field">
+<canvas id="cv" aria-label="The pass seen from above. The cliff is at the top, the sea at the bottom. Cream dots are the Greeks, red dots the Persians."></canvas>
+<div class="hud">
+<div class="pass-hud"><div class="lbl" id="daylbl">Day 1</div><div class="big" id="clock">8:00</div><div class="prog"><i id="prog"></i></div></div>
+<div class="stand"><div class="lbl">Greeks fit to fight</div><div class="big" id="standing">7,000</div><div class="lbl" id="sub">Persians fallen: 0</div></div>
+</div>
+<div class="banner" id="banner" hidden></div>
+<div class="legend"><span><i style="background:#F1E6D2"></i>Greeks</span><span><i style="background:#C43828"></i>Persians</span><span><i style="background:#C43828;opacity:.4"></i>Still queuing</span><span><i style="background:#6B2A22"></i>Running back</span><span><i style="background:#4A1712"></i>Fallen</span></div>
+</div>
+<div class="bar">
+<button id="play" class="primary">▶ Start the battle</button>
+<button id="reset">New run</button>
+<label class="spd">Speed <select id="speed"><option value="20">Watch</option><option value="150">Fast</option><option value="0" selected>As fast as possible</option></select></label>
+<span class="runno">Run <input id="seed" type="number" min="1" max="9999" value="1" aria-label="Run number"></span>
+</div>
+<p class="note" id="perf" style="margin-top:10px">Every man is simulated, so a full 3 days takes about a minute at 15 m, and longer in a wide pass.</p>
+</div>
+
+<aside class="panel">
+<h2>Change the battle</h2>
+<p class="note">The first three are the tests from the video. Nothing else changes.</p>
+<div class="sl"><label for="w"><b>Width of the pass</b> <output id="wout">15 m</output></label><input type="range" id="w" min="10" max="100" step="5" value="15"><span class="hint">About 15 m is a common modern estimate for the narrowest point in 480 BC.</span></div>
+<div class="tg"><label><input type="checkbox" id="kit" checked> <b>Greek armour and long spears</b><span>Turn off to give the Greeks Persian kit</span></label></div>
+<div class="tg"><label><input type="checkbox" id="rot" checked> <b>Taking turns at the front</b><span>Turn off and whoever starts at the front stays there</span></label></div>
+<div class="sl"><label for="army"><b>Xerxes' army</b></label><select id="army"><option value="4000">4,000</option><option value="50000">50,000</option><option value="300000">300,000</option><option value="2000000" selected>2,000,000</option><option value="5000000">5,000,000 (Herodotus)</option></select></div>
+<div class="sl"><label for="g"><b>Greeks</b> <output id="gout">7,000</output></label><input type="range" id="g" min="300" max="7000" step="100" value="7000"></div>
+<div class="sl"><label for="d"><b>Days of fighting</b> <output id="dout">3</output></label><input type="range" id="d" min="1" max="5" step="1" value="3"></div>
+<div class="my" id="my"><h3>Your runs</h3><ol id="runs"><li class="empty">Start the battle to see your result here.</li></ol></div>
+</aside>
+</div>
+</section>
+
+<section class="info" id="results">
+<div class="wrap">
+<h2>What the video found</h2>
+<p class="lead">3 days, 8 hours of fighting a day, the same rules every time. Figures are averages over repeated runs.</p>
+<div class="grid">
+<div class="card"><b>The pass, 15 m</b><span class="n">≈785</span><span>Greek casualties, killed or wounded, out of 7,000. About 3 Persians fell for every Greek.</span></div>
+<div class="card"><b>4,000 or 5 million</b><span class="n">≈3,600</span><span>Persians ever reached the spears in 3 days. Everyone else was queuing.</span></div>
+<div class="card"><b>Widen to 30 m</b><span class="n">≈1,740</span><span>Greek casualties, more than double.</span></div>
+<div class="card"><b>Widen to 100 m</b><span class="n">≈870</span><span>Greeks still fit to fight after 3 days.</span></div>
+<div class="card"><b>Persian kit</b><span class="n">≈1,870</span><span>Greek casualties, and only about 1.5 Persians fell for each Greek.</span></div>
+<div class="card"><b>No taking turns</b><span class="n">≈770</span><span>Greek casualties barely moved, but Persian deaths fell by about a quarter.</span></div>
+</div>
+</div>
+</section>
+
+<section class="how" id="how">
+<div class="wrap">
+<h2>How it works</h2>
+<div class="cols">
+<p>One dot is one man. The Greeks stand 8 deep across the pass, with the rest resting behind the wall. The Persians come in a column that never pauses: when a man falls, the next steps up. A man can only fight an enemy he can reach. Greek spears reach 2 ranks, Persian spears 1, and Greek armour turns aside most blows.</p>
+<p>Men tire while they fight and recover while they rest. With taking turns on, a tired man at the front swaps with a fresh one behind him. Persians lose heart when the men around them fall, and some turn back. Fighting stops each night, the wounded don't come back, and everyone else is rested by morning.</p>
+<p>Nobody recorded how fast men killed each other in a fight like this, so the pace of combat is an assumption. It is the same in every test, so comparisons are fair, but exact body counts are estimates. Food, water and the fleet fighting nearby are not in the model, and neither is the mountain path that really ended the battle. Sources: Herodotus, Histories, Book 7; J. C. Kraft et al., "The Pass at Thermopylae, Greece" (1987).</p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<a class="wm" href="/" style="text-decoration:none">d<i style="background:var(--bright)"></i>tlegion</a>
+<span><a href="/cannae/">Play Cannae</a></span>
+<span><a href="/thermopylae/">Play Thermopylae</a></span>
+<span><a href="https://www.youtube.com/@DotLegion">YouTube · @DotLegion</a></span>
+<span>© 2026 Dotlegion. All rights reserved.</span>
+</div>
+</footer>
+<script>
+// Dotlegion Ep002 Thermopylae: JS port of thermo.c (same rules, same numbers). 1 dot = 1 man. Metres, seconds.
+// Sea at y=0, cliff at y=W. Greek front at x=0 facing +x. Persians queue from +x.
+(function (G) {
+  function xorshift(seed) {
+    // 64-bit xorshift as in the C file, using BigInt for exactness
+    let s = (0x9E3779B97F4A7C15n ^ (BigInt(seed) * 0xD1B54A32D192ED03n)) & 0xFFFFFFFFFFFFFFFFn;
+    const M = 0xFFFFFFFFFFFFFFFFn;
+    const f = function () {
+      s ^= (s << 13n) & M; s ^= s >> 7n; s ^= (s << 17n) & M;
+      return Number(s >> 11n) * (1.0 / 9007199254740992.0);
+    };
+    for (let i = 0; i < 20; i++) f();
+    return f;
+  }
+  // xorshift in BigInt is slow for millions of calls; use a fast 32-bit generator for play,
+  // and keep the BigInt one only for the self-test against the C results.
+  function fastRng(seed) {
+    let a = (seed * 2654435761) >>> 0 || 1;
+    return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  const MAXP = 200000, MAXF = 2000, MAXR = 16, GC = 1.0, SP = 0.9, QDEPTH = 40.0, DT = 1.0;
+
+  function Thermopylae(o) {
+    o = o || {};
+    const c = {
+      W: o.W ?? 15, greeks: o.greeks ?? 7000, ranks: o.ranks ?? 8, rotate: o.rotate ?? 1,
+      g_reach: 2.4, p_reach: 1.6, g_armour: 0.60, p_armour: 0.0, g_hit: 0.004, p_hit: 0.004,
+      persians: o.persians ?? 2000000, days: o.days ?? 3, hours: o.hours ?? 8, swap: o.swap ?? 0, seed: o.seed ?? 1
+    };
+    if (c.swap) { c.g_reach = c.p_reach; c.g_armour = c.p_armour; }
+    this.c = c;
+    this.U = o.exact ? xorshift(c.seed) : fastRng(c.seed);
+    let F = Math.floor(c.W / SP); if (F < 1) F = 1; if (F > MAXF) F = MAXF;
+    let R = c.ranks;
+    if (F * R > c.greeks) R = Math.floor(c.greeks / F);
+    if (R < 1) { R = 1; F = c.greeks; }
+    this.F = F; this.R = R; this.fw = c.W / F;
+    this.gin = new Uint8Array(F * MAXR); this.ghp = new Float64Array(F * MAXR); this.gst = new Float64Array(F * MAXR);
+    let used = 0;
+    for (let r = 0; r < R; r++) for (let f = 0; f < F; f++) if (used < c.greeks) { const k = f * MAXR + r; this.gin[k] = 1; this.ghp[k] = 1; this.gst[k] = 1; used++; }
+    this.npool = c.greeks - used; this.pool = new Float64Array(c.greeks + 8); for (let i = 0; i < this.npool; i++) this.pool[i] = 1;
+    this.greek_dead = 0; this.greek_wounded = 0;
+    this.p_left = c.persians; this.p_dead = 0; this.p_crushed = 0; this.p_fled = 0;
+    const cap = Math.min(MAXP, Math.ceil(c.W * QDEPTH / (SP * SP) * 0.85) + 4 * F + 1000);
+    this.px = new Float64Array(cap); this.py = new Float64Array(cap); this.php = new Float64Array(cap);
+    this.pst = new Float64Array(cap); this.pmor = new Float64Array(cap); this.pal = new Uint8Array(cap); this.prt = new Uint8Array(cap);
+    this.cap = cap; this.np = 0;
+    this.gx0 = -5; this.gnx = Math.floor((QDEPTH + 20) / GC) + 2; this.gny = Math.floor(c.W / GC) + 2;
+    this.ghead = new Int32Array(this.gnx * this.gny); this.gnext = new Int32Array(cap);
+    this.day_steps = Math.floor(c.hours * 3600 / DT);
+    this.day = 0; this.step = 0; this.broke = 0; this.broke_t = -1; this.done = false;
+    this.alive_front = 0;
+    this.file_first = new Int32Array(F); this.dmgG = new Float64Array(F * MAXR); this.attackers = new Int32Array(F);
+    this.cand = new Int32Array(64);
+    this.hourG = new Float64Array(c.days * Math.ceil(c.hours) + 2); this.hourP = new Float64Array(c.days * Math.ceil(c.hours) + 2);
+    this.fallen = []; // recent Persian deaths for drawing: [x, y, t]
+    this.gfallen = [];
+    this.newDay = true;
+  }
+
+  Thermopylae.prototype.startDay = function () {
+    const F = this.F, R = this.R;
+    for (let f = 0; f < F; f++) for (let r = 0; r < R; r++) { const k = f * MAXR + r; if (this.gin[k]) this.gst[k] = 1.0; }
+    for (let i = 0; i < this.npool; i++) this.pool[i] = 1.0;
+    this.np = 0; this.fallen.length = 0;
+    this.newDay = false;
+  };
+
+  Thermopylae.prototype.tick = function () {
+    if (this.done) return;
+    if (this.newDay) this.startDay();
+    const c = this.c, U = this.U, F = this.F, R = this.R, fw = this.fw;
+    const px = this.px, py = this.py, php = this.php, pst = this.pst, pmor = this.pmor, pal = this.pal, prt = this.prt;
+    const gin = this.gin, ghp = this.ghp, gst = this.gst, pool = this.pool;
+    const gnx = this.gnx, gny = this.gny, gx0 = this.gx0, ghead = this.ghead, gnext = this.gnext;
+    const step = this.step, t = this.day * c.hours * 3600 + step * DT;
+    let np = this.np;
+    // spawn
+    if (this.p_left > 0) {
+      const want = Math.floor(c.W * QDEPTH / (SP * SP) * 0.85);
+      if (step % 20 === 0) { let a = 0; for (let i = 0; i < np; i++) if (pal[i] && !prt[i]) a++; this.alive_front = a; }
+      let add = want - this.alive_front; const lim = Math.floor(c.W / SP) * 2; if (add > lim) add = lim;
+      for (let k = 0; k < add && this.p_left > 0 && np < this.cap; k++) {
+        px[np] = QDEPTH + 2 + U() * 3; py[np] = 0.4 + U() * (c.W - 0.8); php[np] = 1; pst[np] = 1; pmor[np] = 0.8 + 0.4 * U(); pal[np] = 1; prt[np] = 0; np++; this.p_left--;
+      }
+    }
+    if (step % 200 === 0) { let j = 0; for (let i = 0; i < np; i++) if (pal[i]) { px[j] = px[i]; py[j] = py[i]; php[j] = php[i]; pst[j] = pst[i]; pmor[j] = pmor[i]; pal[j] = 1; prt[j] = prt[i]; j++; } np = j; }
+    // grid
+    ghead.fill(-1);
+    for (let i = 0; i < np; i++) if (pal[i]) { let a = Math.floor((px[i] - gx0) / GC), b = Math.floor(py[i] / GC); if (a < 0) a = 0; if (a >= gnx) a = gnx - 1; if (b < 0) b = 0; if (b >= gny) b = gny - 1; const k = a * gny + b; gnext[i] = ghead[k]; ghead[k] = i; }
+    const ff = this.file_first;
+    for (let f = 0; f < F; f++) { let r0 = -1; for (let r = 0; r < R; r++) if (gin[f * MAXR + r]) { r0 = r; break; } ff[f] = r0; }
+    const front_x = 0.0;
+    const dmgG = this.dmgG, att = this.attackers; dmgG.fill(0); att.fill(0);
+    for (let i = 0; i < np; i++) {
+      if (!pal[i]) continue;
+      let f = Math.floor(py[i] / fw); if (f < 0) f = 0; if (f >= F) f = F - 1;
+      const r0 = ff[f]; const gfx = r0 < 0 ? -1e9 : front_x - r0 * SP; const gap = px[i] - gfx;
+      if (prt[i]) { px[i] += 1.0 * DT; if (px[i] > QDEPTH + 4) { pal[i] = 0; this.p_fled++; } continue; }
+      if (r0 < 0 && px[i] < front_x - R * SP - 2) { this.broke = 1; this.broke_t = t; }
+      if (gap > 0.9) { const mv = Math.min(1.2 * DT, gap - 0.9); px[i] -= mv; }
+      if (r0 >= 0 && gap < c.p_reach + 0.9 && att[f] < 2) {
+        att[f]++;
+        const eff = c.p_hit * (0.4 + 0.6 * pst[i]);
+        if (U() < eff * DT) dmgG[f * MAXR + r0] += 0.34 * (1 - c.g_armour) * (0.6 + 0.8 * U());
+        pst[i] -= DT / 900.0; if (pst[i] < 0) pst[i] = 0;
+      }
+    }
+    const cand = this.cand;
+    for (let f = 0; f < F; f++) {
+      const r0 = ff[f]; if (r0 < 0) continue;
+      const y0 = (f + 0.5) * fw, gfx = front_x - r0 * SP;
+      for (let rr = r0; rr < R && rr < r0 + 2; rr++) {
+        const kk = f * MAXR + rr; if (!gin[kk]) continue;
+        const reach = rr === r0 ? c.g_reach : c.g_reach - SP; if (reach <= 0.3) continue;
+        let nc = 0;
+        const a0 = Math.floor((gfx - gx0) / GC), a1 = Math.floor((gfx + reach + 1 - gx0) / GC), b0 = Math.floor((y0 - 1.5) / GC), b1 = Math.floor((y0 + 1.5) / GC);
+        for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) {
+          if (a < 0 || b < 0 || a >= gnx || b >= gny) continue;
+          for (let j = ghead[a * gny + b]; j !== -1; j = gnext[j]) if (pal[j] && !prt[j] && px[j] - gfx < reach + 0.9 && Math.abs(py[j] - y0) < 1.5 && nc < 64) cand[nc++] = j;
+        }
+        if (!nc) continue;
+        const eff = c.g_hit * (0.4 + 0.6 * gst[kk]);
+        if (U() < eff * DT) { const j = cand[Math.floor(U() * nc)]; php[j] -= 0.34 * (1 - c.p_armour) * (0.6 + 0.8 * U()); }
+        gst[kk] -= DT / (rr === r0 ? 900.0 : 1800.0); if (gst[kk] < 0) gst[kk] = 0;
+      }
+    }
+    const hr = Math.floor(t / 3600);
+    for (let f = 0; f < F; f++) for (let r = 0; r < R; r++) {
+      const k = f * MAXR + r;
+      if (gin[k] && dmgG[k] > 0) {
+        ghp[k] -= dmgG[k];
+        if (ghp[k] <= 0) { gin[k] = 0; if (U() < 0.6) this.greek_dead++; else this.greek_wounded++; this.hourG[hr] += 1; this.gfallen.push((f + 0.5) * fw); if (this.gfallen.length > 400) this.gfallen.shift(); }
+      }
+    }
+    for (let i = 0; i < np; i++) {
+      if (!pal[i]) continue;
+      if (php[i] <= 0) {
+        pal[i] = 0; this.p_dead++; this.hourP[hr] += 1; this.fallen.push(px[i], py[i]); if (this.fallen.length > 3000) this.fallen.splice(0, 2);
+        const a0 = Math.floor((px[i] - gx0) / GC), b0 = Math.floor(py[i] / GC);
+        for (let a = a0 - 2; a <= a0 + 2; a++) for (let b = b0 - 2; b <= b0 + 2; b++) {
+          if (a < 0 || b < 0 || a >= gnx || b >= gny) continue;
+          for (let j = ghead[a * gny + b]; j !== -1; j = gnext[j]) if (pal[j]) pmor[j] -= 0.05;
+        }
+        continue;
+      }
+      if (!prt[i]) { pmor[i] += 0.0006 * DT; if (pmor[i] > 1.2) pmor[i] = 1.2; if (pmor[i] < 0.2) prt[i] = 1; }
+      else {
+        const a0 = Math.floor((px[i] - gx0) / GC), b0 = Math.floor(py[i] / GC); let dens = 0;
+        for (let a = a0; a <= a0 + 1; a++) for (let b = b0 - 1; b <= b0 + 1; b++) {
+          if (a < 0 || b < 0 || a >= gnx || b >= gny) continue;
+          for (let j = ghead[a * gny + b]; j !== -1; j = gnext[j]) if (pal[j] && !prt[j]) dens++;
+        }
+        if (dens >= 5 && U() < 0.004 * DT) { pal[i] = 0; this.p_crushed++; this.p_dead++; this.hourP[hr] += 1; }
+      }
+    }
+    for (let i = 0; i < np; i++) {
+      if (!pal[i]) continue;
+      const a0 = Math.floor((px[i] - gx0) / GC), b0 = Math.floor(py[i] / GC);
+      for (let a = a0 - 1; a <= a0 + 1; a++) for (let b = b0 - 1; b <= b0 + 1; b++) {
+        if (a < 0 || b < 0 || a >= gnx || b >= gny) continue;
+        for (let j = ghead[a * gny + b]; j !== -1; j = gnext[j]) {
+          if (j <= i || !pal[j]) continue;
+          const dx = px[j] - px[i], dy = py[j] - py[i], d = Math.sqrt(dx * dx + dy * dy) + 1e-9;
+          if (d < 0.75) { const p = (0.75 - d) / 2 / d * 0.8; px[i] -= p * dx; py[i] -= p * dy; px[j] += p * dx; py[j] += p * dy; }
+        }
+      }
+      if (py[i] < 0.3) py[i] = 0.3; if (py[i] > c.W - 0.3) py[i] = c.W - 0.3;
+      let f = Math.floor(py[i] / fw); if (f < 0) f = 0; if (f >= F) f = F - 1; const r0 = ff[f];
+      if (r0 >= 0) { const gfx = front_x - r0 * SP; if (px[i] < gfx + 0.9) px[i] = gfx + 0.9; }
+    }
+    for (let f = 0; f < F; f++) {
+      for (let r = 0; r < R - 1; r++) { const k = f * MAXR + r; if (!gin[k] && gin[k + 1]) { gin[k] = 1; ghp[k] = ghp[k + 1]; gst[k] = gst[k + 1]; gin[k + 1] = 0; } }
+      const kl = f * MAXR + R - 1;
+      if (!gin[kl] && this.npool > 0) { let best = 0; for (let i = 1; i < this.npool; i++) if (pool[i] > pool[best]) best = i;
+        gin[kl] = 1; ghp[kl] = 1; gst[kl] = pool[best]; pool[best] = pool[--this.npool]; }
+    }
+    if (c.rotate) {
+      for (let f = 0; f < F; f++) {
+        const r0 = ff[f]; if (r0 < 0) continue; const k0 = f * MAXR + r0; if (!gin[k0]) continue;
+        if (gst[k0] < 0.45) {
+          let best = -1, bs = 0.75;
+          for (let r = r0 + 1; r < R; r++) { const k = f * MAXR + r; if (gin[k] && gst[k] > bs) { bs = gst[k]; best = r; } }
+          if (best >= 0) { const kb = f * MAXR + best; const h = ghp[k0], s = gst[k0]; ghp[k0] = ghp[kb]; gst[k0] = gst[kb]; ghp[kb] = h; gst[kb] = s; }
+          else if (this.npool > 0) { let bi = 0; for (let i = 1; i < this.npool; i++) if (pool[i] > pool[bi]) bi = i;
+            if (pool[bi] > 0.75) { const s = gst[k0]; gst[k0] = pool[bi]; ghp[k0] = 1; pool[bi] = s; } }
+        }
+      }
+    }
+    for (let f = 0; f < F; f++) for (let r = 2; r < R; r++) { const k = f * MAXR + r; if (gin[k]) { gst[k] += DT / 1200.0; if (gst[k] > 1) gst[k] = 1; } }
+    for (let i = 0; i < this.npool; i++) { pool[i] += DT / 1200.0; if (pool[i] > 1) pool[i] = 1; }
+    if (!this.broke && step % 10 === 0) {
+      for (let f = 0; f < F; f++) if (ff[f] < 0) {
+        let any = 0; for (let i = 0; i < np; i++) if (pal[i] && Math.floor(py[i] / fw) === f && px[i] < 0.5) { any = 1; break; }
+        if (any) { this.broke = 1; this.broke_t = t; break; }
+      }
+    }
+    this.np = np;
+    this.step++;
+    if (this.broke) { this.done = true; return; }
+    if (this.step >= this.day_steps) { this.step = 0; this.day++; this.newDay = true; if (this.day >= c.days) this.done = true; }
+  };
+
+  Thermopylae.prototype.time = function () { return this.day * this.c.hours * 3600 + this.step * DT; };
+  Thermopylae.prototype.greeksInBlock = function () { let n = 0; for (let i = 0; i < this.gin.length; i++) n += this.gin[i]; return n; };
+  Thermopylae.prototype.result = function () {
+    return { broke: this.broke, broke_h: this.broke_t / 3600, greek_dead: this.greek_dead, greek_wounded: this.greek_wounded,
+      greek_left: this.greeksInBlock() + this.npool, p_dead: this.p_dead, p_used: this.c.persians - this.p_left };
+  };
+  Thermopylae.MAXR = MAXR; Thermopylae.SP = SP; Thermopylae.QDEPTH = QDEPTH;
+  G.Thermopylae = Thermopylae;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  const fmt = n => Math.round(n).toLocaleString('en-GB');
+  let sim = null, running = false, raf = 0, runCount = 0;
+  const SP = Thermopylae.SP, MAXR = Thermopylae.MAXR, QD = Thermopylae.QDEPTH;
+
+  function opts() {
+    return { W: +$('w').value, swap: $('kit').checked ? 0 : 1, rotate: $('rot').checked ? 1 : 0,
+      persians: +$('army').value, greeks: +$('g').value, days: +$('d').value, seed: Math.max(1, +$('seed').value || 1) };
+  }
+  function labels() {
+    $('wout').textContent = $('w').value + ' m';
+    $('gout').textContent = fmt(+$('g').value);
+    $('dout').textContent = $('d').value;
+  }
+  function size() {
+    const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+  }
+  function fresh() {
+    cancelAnimationFrame(raf); running = false;
+    sim = new Thermopylae(opts());
+    $('play').textContent = '▶ Start the battle';
+    $('banner').hidden = true;
+    hud(); draw();
+  }
+  function clock(t) {
+    const H = sim.c.hours * 3600, day = Math.min(sim.c.days - 1, Math.floor(t / H)), s = t - day * H;
+    const hh = 8 + Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60);
+    return { day: day + 1, txt: hh + ':' + String(mm).padStart(2, '0') };
+  }
+  function hud() {
+    const t = sim.time(), ck = clock(sim.done && !sim.broke ? sim.c.days * sim.c.hours * 3600 - 1 : t);
+    $('daylbl').textContent = 'Day ' + ck.day + ' of ' + sim.c.days;
+    $('clock').textContent = ck.txt;
+    $('prog').style.width = Math.min(100, 100 * t / (sim.c.days * sim.c.hours * 3600)) + '%';
+    const fit = sim.c.greeks - sim.greek_dead - sim.greek_wounded;
+    $('standing').textContent = fmt(fit);
+    $('sub').textContent = 'Persians fallen: ' + fmt(sim.p_dead);
+  }
+  function draw() {
+    const w = cv.width, h = cv.height, W = sim.c.W, R = sim.R;
+    ctx.fillStyle = '#1A1411'; ctx.fillRect(0, 0, w, h);
+    const x0 = -R * SP - 3, x1 = QD + 4;
+    const pad = 0.06 * h;
+    const s = Math.min(w / (x1 - x0), (h - 2 * pad - 0.26 * h) / W);
+    const ox = (w - (x1 - x0) * s) / 2 - x0 * s;
+    const passH = W * s, oy = (h - passH) / 2 + 0.06 * h; // shift down for HUD room
+    const X = x => ox + x * s, Y = y => oy + passH - y * s; // sea (y=0) at the bottom
+    // cliff and sea
+    ctx.fillStyle = '#3A2E28'; ctx.fillRect(0, 0, w, oy);
+    ctx.fillStyle = '#2B2420'; for (let i = 0; i < w; i += 18 * (w / 900)) ctx.fillRect(i, oy - 6, 9 * (w / 900), 6);
+    ctx.fillStyle = '#16323A'; ctx.fillRect(0, oy + passH, w, h - oy - passH);
+    ctx.fillStyle = 'rgba(160,200,210,.12)'; for (let i = 0; i < 6; i++) ctx.fillRect(0, oy + passH + 8 + i * 16, w, 1);
+    ctx.fillStyle = '#2A211C'; ctx.fillRect(0, oy, w, passH);
+    ctx.font = Math.round(12 * (w / 900) + 3) + 'px Archivo, sans-serif'; ctx.fillStyle = 'rgba(235,211,198,.75)';
+    ctx.fillText('CLIFF', 12, oy - 12); ctx.fillText('SEA', 12, oy + passH + 22);
+    ctx.textAlign = 'right'; ctx.fillText('PASS ' + W + ' M WIDE', w - 12, oy - 12); ctx.textAlign = 'left';
+    const rad = Math.max(1.2, 0.36 * s);
+    // fallen
+    ctx.fillStyle = '#4A1712';
+    const fl = sim.fallen; for (let i = 0; i < fl.length; i += 2) { ctx.beginPath(); ctx.arc(X(fl[i]), Y(fl[i + 1]), rad * 0.8, 0, 6.283); ctx.fill(); }
+    // Persians
+    // The model packs the attacking column against the front; draw it as the queue it stands for:
+    // in each file, men stand one behind another, 0.75 m apart, from the man in reach backwards.
+    const np = sim.np, px = sim.px, py = sim.py, pal = sim.pal, prt = sim.prt;
+    const lanes = Math.max(1, Math.floor(W / 0.75)), lw = W / lanes, depth = new Int16Array(lanes);
+    ctx.fillStyle = '#6B2A22';
+    for (let i = 0; i < np; i++) { if (!pal[i] || !prt[i]) continue; ctx.beginPath(); ctx.arc(X(px[i]), Y(py[i]), rad, 0, 6.283); ctx.fill(); }
+    ctx.fillStyle = '#C43828';
+    const live = []; for (let i = 0; i < np; i++) if (pal[i] && !prt[i]) live.push(i);
+    live.sort((a, b) => py[a] - py[b]);
+    const n = live.length;
+    for (let k = 0; k < n; k++) {
+      const l = Math.min(lanes - 1, Math.floor(k * lanes / n));
+      const x = 0.9 + depth[l]++ * 0.75; if (x > x1) continue;
+      ctx.beginPath(); ctx.arc(X(x), Y((l + 0.5) * lw), rad, 0, 6.283); ctx.fill();
+    }
+    if (sim.p_left > 0 && !sim.done) { // the rest of the army, still waiting further down the road
+      ctx.globalAlpha = 0.35; let maxd = 0; for (let l = 0; l < lanes; l++) maxd = Math.max(maxd, depth[l]);
+      for (let l = 0; l < lanes; l++) for (let x = 0.9 + Math.max(depth[l], maxd) * 0.75; x < x1; x += 0.75) { ctx.beginPath(); ctx.arc(X(x), Y((l + 0.5) * lw), rad, 0, 6.283); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    }
+    // Greeks
+    const F = sim.F, fw = sim.fw, gin = sim.gin, gst = sim.gst;
+    for (let f = 0; f < F; f++) for (let r = 0; r < R; r++) { const k = f * MAXR + r; if (!gin[k]) continue;
+      const st = gst[k], L = 0.55 + 0.45 * st; ctx.fillStyle = 'rgb(' + Math.round(241 * L) + ',' + Math.round(230 * L) + ',' + Math.round(210 * L) + ')';
+      ctx.beginPath(); ctx.arc(X(-r * SP), Y((f + 0.5) * fw), rad, 0, 6.283); ctx.fill(); }
+    // reserve
+    ctx.fillStyle = 'rgba(235,211,198,.8)'; ctx.textAlign = 'right';
+    ctx.textAlign = 'right'; ctx.fillText(fmt(sim.npool) + ' Greeks resting behind the wall', w - 12, oy + passH + 22);
+    ctx.textAlign = 'left';
+  }
+  function finish() {
+    running = false; $('play').textContent = '▶ Run it again';
+    const r = sim.result(), b = $('banner'); b.hidden = false;
+    if (r.broke) { const ck = clock(r.broke_h * 3600); b.className = 'banner red'; b.textContent = 'The line broke on day ' + ck.day + ' at ' + ck.txt; }
+    else { b.className = 'banner gold'; b.textContent = 'The pass held for ' + sim.c.days + ' day' + (sim.c.days > 1 ? 's' : ''); }
+    const cas = r.greek_dead + r.greek_wounded, ratio = cas ? (r.p_dead / cas) : 0;
+    const o = sim.c, tag = [o.W + ' m', o.swap ? 'Persian kit' : 'Greek kit', o.rotate ? 'turns' : 'no turns', fmt(o.persians) + ' Persians', fmt(o.greeks) + ' Greeks'].join(' · ');
+    const li = document.createElement('li');
+    li.innerHTML = '<b>' + (r.broke ? 'Broke' : 'Held') + '</b>, ' + fmt(cas) + ' Greek casualties, ' + fmt(r.p_dead) + ' Persians fallen (' + ratio.toFixed(1) + ' per Greek), ' + fmt(r.p_used) + ' reached the spears<br><span style="font-size:12px">' + tag + ' · run ' + o.seed + '</span>';
+    const ol = $('runs'); const e = ol.querySelector('.empty'); if (e) e.remove(); ol.prepend(li);
+    $('seed').value = o.seed + 1;
+  }
+  function loop() {
+    if (!running) return;
+    const spd = +$('speed').value, t0 = performance.now();
+    if (spd > 0) { for (let i = 0; i < spd && !sim.done; i++) sim.tick(); }
+    else { while (!sim.done && performance.now() - t0 < 28) for (let i = 0; i < 20 && !sim.done; i++) sim.tick(); }
+    hud(); draw();
+    if (sim.done) { finish(); return; }
+    raf = requestAnimationFrame(loop);
+  }
+  $('play').onclick = () => {
+    if (running) { running = false; cancelAnimationFrame(raf); $('play').textContent = '▶ Carry on'; return; }
+    if (!sim || sim.done) fresh();
+    running = true; $('play').textContent = '❚❚ Pause'; $('banner').hidden = true; loop();
+  };
+  $('reset').onclick = fresh;
+  ['w', 'kit', 'rot', 'army', 'g', 'd', 'seed'].forEach(id => $(id).addEventListener('input', () => { labels(); fresh(); }));
+  window.addEventListener('resize', () => { size(); if (sim) draw(); });
+  labels(); size(); fresh();
+})();
+
+</script>
+</body>
+</html>
