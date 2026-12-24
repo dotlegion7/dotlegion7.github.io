@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-fight Agincourt yourself · Dotlegion</title>
+<meta name="description" content="Play the Agincourt simulation from Dotlegion's third episode. Dry the mud, take away the arrows, move the woods or hold back the second line, then read any Frenchman's certificate of death.">
+<meta name="theme-color" content="#6E1B12">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://dotlegion.co.uk/agincourt/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Re-fight Agincourt yourself · Dotlegion">
+<meta property="og:description" content="8,000 French men-at-arms, one muddy field and four suspects. Take one out and fight it again.">
+<meta property="og:url" content="https://dotlegion.co.uk/agincourt/">
+<meta property="og:image" content="https://dotlegion.co.uk/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&display=swap">
+<style>
+:root{color-scheme:dark;--red:#6E1B12;--red2:#842318;--deep:#1E1513;--bone:#F1E6D2;--black:#160F0C;--dusk:#EBD3C6;--bright:#B42A1B;--line:rgba(241,230,210,.14);--max:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--bone);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.wm{font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.wm i{display:inline-block;width:.44em;height:.44em;border-radius:50%;background:currentColor;margin:0 .1em;vertical-align:.05em}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+header{padding:18px 0;background:var(--red)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px}
+.brand svg{width:32px;height:32px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{font-weight:500;text-decoration:none;padding:9px 14px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center}
+nav a:hover{background:rgba(241,230,210,.1)}
+nav .yt{background:var(--bone);color:var(--black);font-weight:800}
+@media(max-width:600px){nav a.opt{display:none}}
+.intro{background:var(--red);padding:26px 0 34px}
+.intro .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dusk);font-weight:500}
+.intro h1{font-size:clamp(34px,4.6vw,56px);margin-top:8px}
+.intro p{color:var(--dusk);max-width:62ch;margin-top:12px;font-size:17px}
+.watch{display:inline-flex;align-items:center;gap:10px;padding:0 20px;min-height:46px;border-radius:999px;border:2px solid rgba(241,230,210,.55);text-decoration:none;font-weight:800}
+.watch:hover{border-color:var(--bone)}
+/* lab */
+.lab{padding:28px 0 64px}
+.lab .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:'stage plan' 'batch plan';gap:22px;align-items:start}
+.stagecol{grid-area:stage}.panel{grid-area:plan}.batch{grid-area:batch}
+@media(max-width:980px){.lab .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:'stage' 'plan' 'batch'}}
+
+.field{position:relative;background:var(--black);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.field canvas{display:block;width:100%;aspect-ratio:16/10;height:auto}
+.legend{position:absolute;left:14px;top:12px;display:flex;gap:14px;font-size:13px;background:rgba(22,15,12,.72);padding:6px 12px;border-radius:999px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:50%}
+.clock{position:absolute;right:14px;top:12px;font-size:13px;background:rgba(22,15,12,.72);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.field canvas{aspect-ratio:4/3}.legend{font-size:12px;gap:10px;padding:5px 10px;left:10px;top:10px}.clock{top:auto;bottom:10px;right:10px;font-size:12px}.banner{bottom:44px!important;font-size:14px}}
+.banner{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(22,15,12,.86);border:1px solid var(--line);padding:10px 16px;border-radius:14px;font-weight:500;text-align:center;max-width:90%;opacity:0;transition:opacity .4s}
+.banner.on{opacity:1}
+.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:640px){.readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:rgba(241,230,210,.05);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .k{font-size:12.5px;color:var(--dusk);opacity:.9}
+.stat .v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.stat .bar{height:4px;border-radius:2px;background:rgba(241,230,210,.12);margin-top:8px;overflow:hidden}
+.stat .bar i{display:block;height:100%;width:0;background:var(--bone);transition:width .25s}
+.stat.h .bar i{background:var(--bright)}
+.transport{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font-weight:800;background:rgba(241,230,210,.1)}
+.btn:hover{background:rgba(241,230,210,.18)}
+.btn.main{background:var(--bone);color:var(--black)}
+.btn.main:hover{background:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.seg{display:inline-flex;background:rgba(241,230,210,.08);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:0 12px;min-height:38px;border-radius:999px;cursor:pointer;font-weight:500;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--bone);color:var(--black);font-weight:800}
+.panel{background:rgba(241,230,210,.04);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{font-size:20px}
+.panel .sub{color:var(--dusk);font-size:14px;margin-top:4px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.presets button{border:1px solid rgba(241,230,210,.3);background:none;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14px;font-weight:500}
+.presets button:hover{border-color:var(--bone)}
+.presets button[aria-pressed=true]{background:var(--bone);color:var(--black);border-color:var(--bone);font-weight:800}
+.ctl{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.ctl label,.ctl .lbl{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:15px}
+.ctl .val{font-weight:500;color:var(--dusk);font-variant-numeric:tabular-nums;text-align:right}
+.ctl .help{font-size:13px;color:var(--dusk);opacity:.85;margin-top:6px}
+.ctl .seg{margin-top:10px;display:flex}
+.ctl .seg button{flex:1}
+input[type=range]{width:100%;margin-top:10px;accent-color:var(--bone);height:28px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--dusk);opacity:.75}
+.seedrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.seedrow output{font-variant-numeric:tabular-nums;color:var(--dusk)}
+/* batch */
+.batch{background:rgba(241,230,210,.04);border:1px solid var(--line);border-radius:18px;padding:18px}
+.batch h3{font-size:18px}
+.batch .sub{color:var(--dusk);font-size:14px;margin-top:4px}
+.prog{height:6px;border-radius:3px;background:rgba(241,230,210,.12);margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--bone);transition:width .2s}
+.strip{position:relative;height:74px;margin-top:14px;border-bottom:1px solid var(--line)}
+.strip .tick{position:absolute;bottom:-20px;font-size:11.5px;color:var(--dusk);transform:translateX(-50%)}
+.strip .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--bone);transform:translate(-50%,0)}
+.strip .ref{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed rgba(180,42,27,.9)}
+.strip .ref span{position:absolute;top:-2px;left:6px;font-size:11.5px;color:#e88a7d;white-space:nowrap}
+.bres{margin-top:30px;font-size:16px}
+.bres b{font-weight:800}
+/* info sections */
+.info{background:var(--bone);color:var(--black);padding:72px 0}
+.info h2{font-size:clamp(28px,3.4vw,40px)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card:hover{border-color:var(--bright)}
+.card .n{font-size:13px;color:#7a5a52;font-weight:500}
+.card .pc{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.card .d{font-size:14px;color:#4b3a35}
+.card .tag{font-size:12.5px;font-weight:800;color:var(--bright);margin-top:auto}
+.how{background:var(--deep);padding:72px 0}
+.how .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+@media(max-width:860px){.how .wrap{grid-template-columns:minmax(0,1fr)}}
+.how h2{font-size:clamp(26px,3vw,36px)}
+.how p,.how li{color:var(--dusk)}
+.how p{margin-top:14px}
+.how ul{margin:14px 0 0;padding-left:20px;display:grid;gap:8px}
+.how .note{margin-top:22px;font-size:14px;opacity:.85}
+footer{background:var(--black);color:var(--dusk);padding:32px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .wm{color:var(--bone);font-size:22px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* Agincourt additions */
+.legend b.dead{background:#3a211b;box-shadow:0 0 0 1.5px rgba(241,230,210,.55) inset}
+.cert{grid-area:batch;background:var(--bone);color:var(--black);border-radius:18px;padding:20px 22px;border-top:10px solid var(--bright)}
+.cert h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#7a5a52;font-weight:800}
+.cert .no{font-size:42px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.cert .who{color:#5b4740;font-size:14px}
+.cert dl{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 14px;margin:16px 0 0}
+.cert dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--bright);font-weight:800;padding-top:3px}
+.cert dd{margin:0;font-size:16px;border-bottom:1px solid rgba(22,15,12,.15);padding-bottom:8px}
+.cert .stamp{display:inline-block;margin-top:14px;border:4px solid var(--bright);color:var(--bright);font-weight:800;font-size:26px;letter-spacing:.08em;padding:2px 14px;transform:rotate(-4deg)}
+.cert .pick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.cert .pick input{width:120px;min-height:42px;border-radius:999px;border:1px solid rgba(22,15,12,.3);padding:0 14px;background:#fff;color:var(--black)}
+.cert .pick .btn{background:var(--black);color:var(--bone)}
+.cert .empty{color:#5b4740;margin-top:10px}
+.field canvas{aspect-ratio:2/1;cursor:crosshair}
+@media(max-width:640px){.field canvas{aspect-ratio:3/2}}
+.readout{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:860px){.readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat .v small{font-size:14px;font-weight:500;color:var(--dusk)}
+.split{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;background:rgba(241,230,210,.12)}
+.split i{display:block;height:100%}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="mark" viewBox="36 36 128 128">
+<g fill="#E2CDA0"><circle cx="54.6" cy="100.0" r="2.18" opacity="0.3"/><circle cx="57.5" cy="84.0" r="2.77" opacity="0.43"/><circle cx="65.8" cy="70.0" r="3.28" opacity="0.53"/><circle cx="78.6" cy="59.9" r="3.76" opacity="0.62"/><circle cx="94.1" cy="54.9" r="4.23" opacity="0.7"/><circle cx="110.3" cy="55.7" r="4.69" opacity="0.78"/><circle cx="125.2" cy="62.2" r="5.14" opacity="0.86"/><circle cx="136.9" cy="73.5" r="5.58" opacity="0.93"/><circle cx="143.9" cy="88.2" r="6.02"/><circle cx="57.5" cy="116.0" r="2.77" opacity="0.43"/><circle cx="65.8" cy="130.0" r="3.28" opacity="0.53"/><circle cx="78.6" cy="140.1" r="3.76" opacity="0.62"/><circle cx="94.1" cy="145.1" r="4.23" opacity="0.7"/><circle cx="110.3" cy="144.3" r="4.69" opacity="0.78"/><circle cx="125.2" cy="137.8" r="5.14" opacity="0.86"/><circle cx="136.9" cy="126.5" r="5.58" opacity="0.93"/><circle cx="143.9" cy="111.8" r="6.02"/></g>
+<g fill="#140C0A"><circle cx="88.7" cy="88.7" r="3.97"/><circle cx="100.0" cy="88.7" r="3.97"/><circle cx="111.3" cy="88.7" r="3.97"/><circle cx="88.7" cy="100.0" r="3.97"/><circle cx="100.0" cy="100.0" r="3.97"/><circle cx="111.3" cy="100.0" r="3.97"/><circle cx="88.7" cy="111.3" r="3.97"/><circle cx="100.0" cy="111.3" r="3.97"/><circle cx="111.3" cy="111.3" r="3.97"/></g>
+</symbol>
+</svg>
+
+<header>
+<div class="wrap">
+<a class="brand wm" href="/" aria-label="Dotlegion home"><svg aria-hidden="true"><use href="#mark" width="100%" height="100%"/></svg><span>d<i></i>tlegion</span></a>
+<nav aria-label="Main">
+<a class="opt" href="#results">What the video found</a>
+<a class="opt" href="#how">How it works</a>
+<a class="yt" href="https://www.youtube.com/@DotLegion?sub_confirmation=1">Subscribe</a>
+</nav>
+</div>
+</header>
+
+<section class="intro">
+<div class="wrap">
+<div>
+<div class="kicker">Episode 3 · Agincourt, 25 October 1415 · Playable</div>
+<h1>Pull a suspect out of Agincourt.</h1>
+<p>8,000 French men-at-arms walk 270 metres of wet, ploughed field between two woods, under English arrows, into the English line. One dot is one man, and every French dot keeps its own certificate of death. Change the mud, the arrows, the woods or the second line, fight it again, then click any man to read how he died.</p>
+</div>
+<a class="watch" href="https://youtu.be/AhdRpNlHIkk" rel="noopener"><span aria-hidden="true">▶</span> Watch the episode</a>
+</div>
+</section>
+
+<main class="lab" id="lab">
+<div class="wrap">
+<div class="stagecol">
+<div class="field">
+<canvas id="cv" role="img" aria-label="The field from above. French dots in red advance up the screen between two woods towards the English line at the top."></canvas>
+<div class="legend" aria-hidden="true"><span><b style="background:#D8402C"></b>French</span><span><b style="background:#F1E6D2"></b>English</span><span><b class="dead"></b>Dead</span><span><b style="background:#E2B65A"></b>Your man</span></div>
+<div class="clock" id="clock" aria-hidden="true">Ready</div>
+<div class="banner" id="banner" role="status" aria-live="polite"></div>
+</div>
+<div class="readout" aria-live="off">
+<div class="stat h"><div class="k" id="kDead">French dead</div><div class="v" id="sDead">0</div>
+<div class="split" title="Arrow · hand to hand · crushed"><i id="pA" style="background:#E2CDA0"></i><i id="pM" style="background:#D8402C"></i><i id="pC" style="background:#6E1B12"></i></div></div>
+<div class="stat"><div class="k">Arrow · hand · crushed</div><div class="v" id="sSplit" style="font-size:17px;line-height:1.7">0 · 0 · 0</div></div>
+<div class="stat"><div class="k">English dead</div><div class="v" id="sEng">0</div></div>
+<div class="stat"><div class="k">Walked away</div><div class="v" id="sEsc">0</div></div>
+<div class="stat"><div class="k">Arrows left</div><div class="v" id="sArr">0</div></div>
+</div>
+<div class="transport">
+<button class="btn main" id="play" type="button"><span id="playTxt">Fight</span></button>
+<button class="btn" id="restart" type="button">Restart</button>
+<div class="seg" role="group" aria-label="Speed">
+<button type="button" data-speed="2" aria-pressed="false">1×</button>
+<button type="button" data-speed="8" aria-pressed="true">4×</button>
+<button type="button" data-speed="32" aria-pressed="false">Fast</button>
+</div>
+<div class="seg" role="group" aria-label="View">
+<button type="button" data-view="field" aria-pressed="true">Whole field</button>
+<button type="button" data-view="centre" aria-pressed="false">The press</button>
+</div>
+<button class="btn" id="share" type="button">Copy link to this battle</button>
+</div>
+</div>
+
+<aside class="panel" aria-labelledby="ph">
+<h2 id="ph">Your Agincourt</h2>
+<p class="sub">Start from what happened, or take one suspect out, as in the video.</p>
+<div class="presets" role="group" aria-label="Presets">
+<button type="button" data-p="history">What happened</button>
+<button type="button" data-p="noarrows">No arrows</button>
+<button type="button" data-p="dry">Dry ground</button>
+<button type="button" data-p="woods">Woods apart</button>
+<button type="button" data-p="nosecond">No second line</button>
+</div>
+
+<div class="ctl">
+<label for="wet">The ground <span class="val" id="vWet"></span></label>
+<input type="range" id="wet" min="0" max="1" step="0.05" value="1">
+<div class="ends"><span>Dry</span><span>Soaked plough</span></div>
+<p class="help">It rained all night on a freshly ploughed field. In the model, mud halves walking speed, burns energy about 2× faster, and makes men in a crush far likelier to fall.</p>
+</div>
+
+<div class="ctl">
+<label for="arr">Arrows per archer <span class="val" id="vArr"></span></label>
+<input type="range" id="arr" min="0" max="72" step="6" value="48">
+<div class="ends"><span>None</span><span>72</span></div>
+<p class="help">About 5,000 English archers. Sources suggest around 50 arrows each. When they run out, archers join the melee at the front.</p>
+</div>
+
+<div class="ctl">
+<label for="gap">Woods apart at the English line <span class="val" id="vGap"></span></label>
+<input type="range" id="gap" min="690" max="1100" step="10" value="690">
+<div class="ends"><span>690 m (as it was)</span><span>1,100 m (no funnel)</span></div>
+<p class="help">The French start 1,100 m wide. The woods of Agincourt and Tramecourt squeeze them to about 690 m (750 yards) at the English line.</p>
+</div>
+
+<div class="ctl">
+<div class="lbl" id="lSec">French second line</div>
+<div class="seg" role="group" aria-labelledby="lSec">
+<button type="button" data-sec="1" aria-pressed="true">3,000 follow on</button>
+<button type="button" data-sec="0" aria-pressed="false">Stay back</button>
+</div>
+<p class="help">The second line set off 90 seconds after the first and walked into its back.</p>
+</div>
+
+<div class="ctl">
+<label for="push">Crowd push <span class="val" id="vPush"></span></label>
+<input type="range" id="push" min="0.35" max="1" step="0.05" value="0.85">
+<div class="ends"><span>Hold back</span><span>Lean hard</span></div>
+<p class="help">How hard a blocked man keeps leaning on the man in front. Tuned once to 0.85 for the video, then locked.</p>
+</div>
+
+<div class="ctl">
+<div class="lbl">Run number</div>
+<div class="seedrow"><output id="seed">1</output><button class="btn" id="newseed" type="button">New run</button></div>
+<p class="help">Same settings, different luck. The video averages 10 runs of each test, so one run can land a few hundred either side.</p>
+</div>
+</aside>
+
+<section class="cert" id="cert" aria-live="polite">
+<h3>Certificate of death</h3>
+<div id="certBody"><p class="empty">Click any French dot on the field, during or after the battle, to read his certificate. Or look up a man by number (the video follows No. 802).</p></div>
+<div class="pick"><label class="sr" for="pickNo">Man number</label><input id="pickNo" type="number" min="0" max="7999" value="802" inputmode="numeric"><button class="btn" id="pickBtn" type="button">Look him up</button><button class="btn" id="followBtn" type="button" style="background:rgba(22,15,12,.1);color:var(--black)">Follow him on the field</button></div>
+</section>
+</div>
+</main>
+
+<section class="info" id="results">
+<div class="wrap">
+<h2>What the video found, 10 runs each</h2>
+<p style="margin-top:12px;max-width:66ch;font-size:17px">French dead, averaged over 10 runs of each test. Click one to load it into the simulation above.</p>
+<div class="cards">
+<button class="card" data-p="history"><span class="n">What happened</span><span class="pc">~4,200</span><span class="d">Mud, arrows, the funnel and a second line behind.</span><span class="tag">~680 crushed · ~95 English dead</span></button>
+<button class="card" data-p="noarrows"><span class="n">No arrows</span><span class="pc">~4,900</span><span class="d">More men reach the line at the same time.</span><span class="tag">Crushed: ~680 → ~1,960</span></button>
+<button class="card" data-p="dry"><span class="n">Dry ground</span><span class="pc">~7,100</span><span class="d">They cross in under 4 minutes, fresh.</span><span class="tag">The mud saved thousands</span></button>
+<button class="card" data-p="woods"><span class="n">Woods apart</span><span class="pc">~2,600</span><span class="d">No funnel: room to breathe at the line.</span><span class="tag">Crushed: ~680 → 34</span></button>
+<button class="card" data-p="nosecond"><span class="n">No second line</span><span class="pc">~2,340</span><span class="d">Of 5,000, a similar share, but almost no crush.</span><span class="tag">Crushed: ~680 → 37</span></button>
+</div>
+</div>
+</section>
+
+<section class="how" id="how">
+<div class="wrap">
+<div>
+<h2>How the simulation works</h2>
+<p>Every dot is one man, and every French dot follows the same few rules:</p>
+<ul>
+<li>Walk towards the English men-at-arms in the centre, where the nobles and the king are. Armour and mud slow you down and burn your energy.</li>
+<li>Bodies can't overlap. When the man in front stops, you lean on him; the harder the press, the likelier someone falls.</li>
+<li>A fallen man with standing men on top of him for too long is crushed. In mud, men get up far less often.</li>
+<li>Most arrows hit nobody or glance off plate. A few go through a visor or a joint; more wound, slow and tire.</li>
+<li>Men who run out of energy turn and walk away.</li>
+</ul>
+<p class="note">Settings were tuned once, so an ordinary run looks roughly like the chronicles, then locked for every test.</p>
+</div>
+<div>
+<h2>What it can't tell you</h2>
+<p>This is a model, not a time machine. It leaves out the French cavalry charge, panic spreading through whole units, the French third line, and Henry's order to kill the prisoners, which may have cost thousands more lives. So its ~4,200 is the killing in the press, not the whole day.</p>
+<p>Even the starting numbers are argued over: modern estimates run from about 6,000 to 9,000 English and from 12,000 to 24,000 French. The heralds counted 3,069 named knights and squires dead, and at least 2,600 more bodies without a coat of arms.</p>
+<p>What the simulation can do is test ideas. Take one thing out, fight it again, and see whether the result really moves.</p>
+<p class="note">Sources: the Gesta Henrici Quinti (an English chaplain with the army); Monstrelet and Wavrin's chronicles; Askew, Formenti &amp; Minetti (2011), Proc. R. Soc. B, on walking in armour; Clements &amp; Hughes (2004), "Mathematical modelling of a mediaeval battle: the Battle of Agincourt, 1415".</p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<a class="wm" href="/" style="text-decoration:none">d<i style="background:var(--bright)"></i>tlegion</a>
+<span><a href="/cannae/">Play Cannae</a></span>
+<span><a href="https://www.youtube.com/@DotLegion">YouTube · @DotLegion</a></span>
+<span>© 2026 Dotlegion. All rights reserved.</span>
+</div>
+</footer>
+
+<script>
+// Dotlegion · Agincourt engine. A port of the simulation used in Episode 3 (one dot = one man).
+// French start at x = 0 and walk towards the English men-at-arms at x = 270 m; y runs across the field.
+const Agincourt = (() => {
+  const XE = 270, WF = 1100, CENTRE = 115, R = 0.32, ROUT = 0.06;
+  const GX0 = -150, GY0 = -650, GW = 560, GH = 1300;
+  const ALIVE = 0, FALLEN = 1, DEAD = 2, ESCAPED = 3;
+  const C_ARROW = 1, C_MELEE = 2, C_CRUSH = 3;
+  function rng(seed) {
+    let a = (seed * 2654435761) >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function create(o) {
+    const wet = o.wet, arrowsEach = o.arrows, WE = o.gap, second = o.second, EAGER = o.push;
+    const funnel = WE < WF - 1;
+    const ur = rng(o.seed);
+    const NF1 = 5000, NF2 = second ? 3000 : 0, NEN = 900, ARCHERS = 5000;
+    const N = NF1 + NF2 + NEN, FN = NF1 + NF2;
+    const X = new Float32Array(N), Y = new Float32Array(N), VX = new Float32Array(N), VY = new Float32Array(N);
+    const E = new Float32Array(N), PRESS = new Float32Array(N), DOWN = new Float32Array(N), HOME = new Float32Array(N);
+    const TD = new Float32Array(N), TFALL = new Float32Array(N), TLINE = new Float32Array(N), BORN = new Float32Array(N), Y0 = new Float32Array(N);
+    const ST = new Uint8Array(N), CAUSE = new Uint8Array(N), WOUNDS = new Uint8Array(N), SIDE = new Uint8Array(N);
+    const head = new Int32Array(GW * GH), nxt = new Int32Array(N);
+    const halfw = x => { let t = x / XE; if (t < 0) t = 0; if (t > 1.2) t = 1.2; return 0.5 * (WF + (WE - WF) * t); };
+    let n = 0;
+    for (let i = 0; i < NF1; i++, n++) { const f = i % 1000, r = (i / 1000) | 0;
+      Y[n] = -500 + f + (ur() - 0.5) * 0.3; X[n] = -r * 1.1 + (ur() - 0.5) * 0.3; E[n] = 1; }
+    for (let i = 0; i < NF2; i++, n++) { const f = i % 800, r = (i / 800) | 0;
+      Y[n] = -400 + f + (ur() - 0.5) * 0.3; X[n] = -70 - r * 1.1; E[n] = 1; BORN[n] = 90; }
+    for (let i = 0; i < NEN; i++, n++) { const f = i % 225, r = (i / 225) | 0;
+      Y[n] = -CENTRE + 2 * CENTRE * (f + 0.5) / 225; X[n] = XE + 0.6 + r * 0.9; HOME[n] = X[n]; E[n] = 1; SIDE[n] = 1; }
+    for (let i = 0; i < N; i++) Y0[i] = Y[i];
+    // ground: 0 = dry, 1 = soaked plough (the video's mud)
+    const vmax = 1.25 * (1 - 0.5 * wet), drainWalk = 0.0008 + 0.0009 * wet, crushT = 90 - 45 * wet, getUp = 0.10 - 0.09 * wet;
+    const fallPress = 0.004 + 0.031 * wet, fallTrip = 0.002 + 0.013 * wet, fightDrain = 0.0015 + 0.0015 * wet;
+    const S = { t: 0, lastEvent: 0, arrowsLeft: ARCHERS * arrowsEach, shot: 0, contact: -1, done: false, N, FN, NEN, X, Y, ST, SIDE, CAUSE, BORN };
+    const dt = 0.25;
+    function grid() {
+      head.fill(-1);
+      for (let i = 0; i < N; i++) { const s = ST[i]; if (s === DEAD || s === ESCAPED) continue;
+        const cx = (X[i] - GX0) | 0, cy = (Y[i] - GY0) | 0; if (cx < 0 || cy < 0 || cx >= GW || cy >= GH) continue;
+        const c = cy * GW + cx; nxt[i] = head[c]; head[c] = i; }
+    }
+    function step() {
+      if (S.done) return;
+      const t = S.t; grid();
+      if (S.arrowsLeft > 0) {
+        const volley = (ARCHERS * 0.1 * dt + ur()) | 0;
+        for (let k = 0; k < volley && S.arrowsLeft > 0; k++) {
+          S.arrowsLeft--; S.shot++;
+          const j = (ur() * FN) | 0;
+          if (ST[j] !== ALIVE || t < BORN[j] || XE - X[j] > 290) continue;
+          if (ur() > 0.30) continue;
+          const u = ur();
+          if (u < 0.012) { ST[j] = DEAD; TD[j] = t; CAUSE[j] = C_ARROW; S.lastEvent = t; }
+          else if (u < 0.20) { WOUNDS[j]++; E[j] -= 0.04; VY[j] += Y[j] > 0 ? -0.6 : 0.6; }
+        }
+      }
+      for (let i = 0; i < FN; i++) {
+        if (t < BORN[i]) continue;
+        if (ST[i] === FALLEN) {
+          const cx = (X[i] - GX0) | 0, cy = (Y[i] - GY0) | 0; let on = 0;
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const gx = cx + dx, gy = cy + dy; if (gx < 0 || gy < 0 || gx >= GW || gy >= GH) continue;
+            for (let j = head[gy * GW + gx]; j >= 0; j = nxt[j]) { if (j === i || ST[j] !== ALIVE) continue;
+              const ex = X[j] - X[i], ey = Y[j] - Y[i]; if (ex * ex + ey * ey < 0.5) on++; } }
+          if (on >= 2) DOWN[i] += dt * on; else DOWN[i] = Math.max(0, DOWN[i] - dt * 0.5);
+          if (DOWN[i] > crushT) { ST[i] = DEAD; TD[i] = t; CAUSE[i] = C_CRUSH; S.lastEvent = t; continue; }
+          if (on <= 2 && ur() < dt * getUp * (0.3 + E[i])) { ST[i] = ALIVE; PRESS[i] = 0; DOWN[i] = 0; }
+          continue;
+        }
+        if (ST[i] !== ALIVE) continue;
+        const h = halfw(X[i]), frac = Math.min(1, Math.max(0, X[i] / XE));
+        const band = funnel ? (h - 8) * (1 - frac) + CENTRE * frac : h - 8;
+        let ty = Math.max(-band, Math.min(band, Y[i])), tx = XE + 5;
+        const rout = E[i] < ROUT;
+        if (rout) { tx = -200; ty = Y[i]; }
+        const dx = tx - X[i], dy = ty - Y[i], d = Math.sqrt(dx * dx + dy * dy) + 1e-6;
+        let v = vmax * (0.35 + 0.65 * E[i]) * (rout ? 0.7 : 1);
+        let ahead = 0;
+        { const cx0 = (X[i] - GX0) | 0, cy0 = (Y[i] - GY0) | 0;
+          for (let qy = -1; qy <= 1; qy++) for (let qx = 0; qx <= 1; qx++) { const gx = cx0 + qx, gy = cy0 + qy; if (gx < 0 || gy < 0 || gx >= GW || gy >= GH) continue;
+            for (let j = head[gy * GW + gx]; j >= 0; j = nxt[j]) { if (j === i || ST[j] !== ALIVE) continue; const ex = X[j] - X[i], ey = Y[j] - Y[i];
+              if (ex > 0.1 && ex * dx / d + ey * dy / d > 0.1 && ex * ex + ey * ey < 0.64) ahead++; } } }
+        if (ahead && !rout) v *= EAGER;
+        let fx = (dx / d * v - VX[i]) * 2, fy = (dy / d * v - VY[i]) * 2;
+        let push = 0, nearEng = 0, fallenNear = 0;
+        const cx = (X[i] - GX0) | 0, cy = (Y[i] - GY0) | 0;
+        for (let ddy = -1; ddy <= 1; ddy++) for (let ddx = -1; ddx <= 1; ddx++) { const gx = cx + ddx, gy = cy + ddy; if (gx < 0 || gy < 0 || gx >= GW || gy >= GH) continue;
+          for (let j = head[gy * GW + gx]; j >= 0; j = nxt[j]) { if (j === i) continue;
+            const rx = X[i] - X[j], ry = Y[i] - Y[j], r2 = rx * rx + ry * ry;
+            if (ST[j] === FALLEN) { if (r2 < 0.45) fallenNear++; continue; }
+            if (ST[j] !== ALIVE || r2 > 4 * R * R || r2 < 1e-8) { if (SIDE[j] === 1 && ST[j] === ALIVE && r2 < 1.4) nearEng++; continue; }
+            const rr = Math.sqrt(r2), ov = 2 * R - rr, k = 30 * ov;
+            fx += k * rx / rr; fy += k * ry / rr; push += ov;
+            if (SIDE[j] === 1) nearEng++; } }
+        const hw = halfw(X[i]) - 1; if (Y[i] > hw) fy -= 40 * (Y[i] - hw); if (Y[i] < -hw) fy += 40 * (-hw - Y[i]);
+        if (X[i] > XE - 6 && Math.abs(Y[i]) > CENTRE) fx -= 30 * (X[i] - (XE - 6));
+        VX[i] += fx * dt; VY[i] += fy * dt;
+        const sp = Math.sqrt(VX[i] * VX[i] + VY[i] * VY[i]), cap = vmax * (fallenNear ? 0.5 : 1) * 1.6;
+        if (sp > cap) { VX[i] *= cap / sp; VY[i] *= cap / sp; }
+        const ox = X[i], oy = Y[i]; X[i] += VX[i] * dt; Y[i] += VY[i] * dt;
+        const moved = Math.sqrt((X[i] - ox) ** 2 + (Y[i] - oy) ** 2);
+        E[i] -= moved * drainWalk + (nearEng ? fightDrain * dt : 0) + (push > 0.25 ? 0.0006 * dt : 0);
+        if (E[i] < 0) E[i] = 0;
+        PRESS[i] = PRESS[i] * 0.9 + push * 0.1;
+        if (PRESS[i] > 0.28 && ur() < dt * fallPress * (PRESS[i] / 0.28)) { ST[i] = FALLEN; DOWN[i] = 0; if (!TFALL[i]) TFALL[i] = t; continue; }
+        if (fallenNear && ur() < dt * fallTrip) { ST[i] = FALLEN; DOWN[i] = 0; if (!TFALL[i]) TFALL[i] = t; continue; }
+        if (rout && X[i] < -120) { ST[i] = ESCAPED; continue; }
+        if (nearEng && !rout) { if (!TLINE[i]) TLINE[i] = t; if (S.contact < 0) S.contact = t;
+          if (ur() < dt * 0.006 * (1 + 4 * (1 - E[i]) ** 2)) { ST[i] = DEAD; TD[i] = t; CAUSE[i] = C_MELEE; S.lastEvent = t; } }
+      }
+      let engAlive = 0;
+      for (let i = FN; i < N; i++) { if (ST[i] !== ALIVE) continue; engAlive++;
+        let fx = (HOME[i] - X[i]) * 1.5 - VX[i] * 2, fy = -VY[i] * 2, foes = 0, fresh = 0;
+        const cx = (X[i] - GX0) | 0, cy = (Y[i] - GY0) | 0;
+        for (let ddy = -1; ddy <= 1; ddy++) for (let ddx = -1; ddx <= 1; ddx++) { const gx = cx + ddx, gy = cy + ddy; if (gx < 0 || gy < 0 || gx >= GW || gy >= GH) continue;
+          for (let j = head[gy * GW + gx]; j >= 0; j = nxt[j]) { if (j === i) continue;
+            const rx = X[i] - X[j], ry = Y[i] - Y[j], r2 = rx * rx + ry * ry;
+            if (SIDE[j] === 0 && ST[j] === FALLEN && r2 < 1.4) { if (ur() < dt * 0.08) { ST[j] = DEAD; TD[j] = t; CAUSE[j] = C_MELEE; S.lastEvent = t; } continue; }
+            if (ST[j] !== ALIVE || r2 < 1e-8) continue;
+            if (SIDE[j] === 0 && r2 < 1.4) { foes++; fresh += E[j]; }
+            if (r2 > 4 * R * R) continue;
+            const rr = Math.sqrt(r2), ov = 2 * R - rr, k = 30 * ov; fx += k * rx / rr; fy += k * ry / rr; } }
+        if (foes && ur() < dt * 0.006 * Math.min(foes, 2) * (fresh / foes) ** 2) { ST[i] = DEAD; TD[i] = t; CAUSE[i] = C_MELEE; S.lastEvent = t; continue; }
+        VX[i] += fx * dt; VY[i] += fy * dt; X[i] += VX[i] * dt; Y[i] += VY[i] * dt;
+        if (foes >= 3) HOME[i] += dt * 0.02;
+      }
+      if (arrowsEach > 0 && S.arrowsLeft <= 0) for (let i = 0; i < FN; i++)
+        if (ST[i] === FALLEN && X[i] > XE - 25 && Math.abs(Y[i]) > CENTRE - 30 && ur() < dt * 0.03) { ST[i] = DEAD; TD[i] = t; CAUSE[i] = C_MELEE; S.lastEvent = t; }
+      S.t = t + dt;
+      if ((S.t / dt) % 40 === 0) {
+        if (engAlive < NEN * 0.35) { S.done = true; S.broke = true; }
+        let live = 0; for (let i = 0; i < FN; i++) if (ST[i] === ALIVE && E[i] >= ROUT && S.t >= BORN[i]) live++;
+        if (live === 0 && S.t > 200) S.done = true;
+        if (S.t > 3 * 3600) S.done = true;
+        if (S.contact > 0 && S.t > 600 && S.t - S.lastEvent > 240) S.done = true;   // nobody has died for 4 minutes: the killing is over
+      }
+    }
+    function tally() {
+      let fd = 0, fa = 0, fm = 0, fc = 0, esc = 0, ed = 0;
+      for (let i = 0; i < FN; i++) { if (ST[i] === DEAD) { fd++; if (CAUSE[i] === C_ARROW) fa++; else if (CAUSE[i] === C_MELEE) fm++; else fc++; } else if (ST[i] === ESCAPED || (ST[i] === ALIVE && E[i] < ROUT && S.t >= BORN[i])) esc++; }
+      for (let i = FN; i < N; i++) if (ST[i] === DEAD) ed++;
+      return { fd, fa, fm, fc, esc, ed, french: FN };
+    }
+    function cert(i) {
+      if (i < 0 || i >= FN) return null;
+      return { i, line: i < NF1 ? 'first line' : 'second line', y0: Y0[i], y: Y[i], x: X[i], st: ST[i], cause: CAUSE[i], wounds: WOUNDS[i],
+               tline: TLINE[i], tfall: TFALL[i], td: TD[i], born: BORN[i], E: E[i] };
+    }
+    return Object.assign(S, { step, tally, cert, halfw, WE, XE, CENTRE });
+  }
+  return { create, ALIVE, FALLEN, DEAD, ESCAPED, C_ARROW, C_MELEE, C_CRUSH };
+})();
+
+// ---------- page ----------
+(() => {
+  const $ = id => document.getElementById(id);
+  const PRESETS = {
+    history: { wet: 1, arrows: 48, gap: 690, second: 1, push: 0.85 },
+    noarrows: { wet: 1, arrows: 0, gap: 690, second: 1, push: 0.85 },
+    dry: { wet: 0, arrows: 48, gap: 690, second: 1, push: 0.85 },
+    woods: { wet: 1, arrows: 48, gap: 1100, second: 1, push: 0.85 },
+    nosecond: { wet: 1, arrows: 48, gap: 690, second: 0, push: 0.85 },
+  };
+  const st = Object.assign({ seed: 1 }, PRESETS.history);
+  // settings from the link
+  try { const q = new URLSearchParams(location.search);
+    for (const k of ['wet', 'arrows', 'gap', 'second', 'push', 'seed']) if (q.has(k)) { const v = parseFloat(q.get(k)); if (isFinite(v)) st[k] = v; }
+    st.wet = Math.min(1, Math.max(0, st.wet)); st.arrows = Math.min(72, Math.max(0, Math.round(st.arrows))); st.gap = Math.min(1100, Math.max(690, st.gap));
+    st.second = st.second ? 1 : 0; st.push = Math.min(1, Math.max(0.35, st.push)); st.seed = Math.max(1, Math.round(st.seed));
+  } catch (e) {}
+  let sim, playing = false, speed = 8, view = 'field', picked = -1, follow = false, ended = false;
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let dpr = 1, Wc = 0, Hc = 0;
+  function size() { dpr = Math.min(2, window.devicePixelRatio || 1); const r = cv.getBoundingClientRect(); Wc = r.width; Hc = r.height; cv.width = Math.round(Wc * dpr); cv.height = Math.round(Hc * dpr); draw(); }
+  // view window in metres. The French advance up the screen: screen-x = across the field (y), screen-y = towards the English (x, up).
+  function win() {
+    if (view === 'centre') { const w = 340, h = w * Hc / Wc; return { u0: -w / 2, top: 292, w, h }; }
+    if (follow && picked >= 0 && sim) { const w = 170, h = w * Hc / Wc; return { u0: sim.Y[picked] - w / 2, top: sim.X[picked] + h * 0.6, w, h }; }
+    const w = Math.max(1180, 480 * Wc / Hc), h = w * Hc / Wc; return { u0: -w / 2, top: 300 + (h - 470) * 0.25, w, h };
+  }
+  function draw() {
+    if (!sim || !Wc) return;
+    const v = win(), s = Wc / v.w * dpr;
+    const P = (x, y) => [(y - v.u0) * s, (v.top - x) * s];
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#1f2a1a'; ctx.fillRect(0, 0, cv.width, cv.height);
+    const mud = st.wet; ctx.fillStyle = `rgb(${Math.round(92 - 18 * mud)},${Math.round(76 - 16 * mud)},${Math.round(56 - 12 * mud)})`;
+    ctx.beginPath(); const xs = [-600, 0, 270, 340, 900];
+    xs.forEach((x, k) => { const [px, py] = P(x, -sim.halfw(x)); k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+    for (let k = xs.length - 1; k >= 0; k--) { const [px, py] = P(xs[k], sim.halfw(xs[k])); ctx.lineTo(px, py); }
+    ctx.closePath(); ctx.fill();
+    // tree canopies along the wood edges
+    ctx.fillStyle = 'rgba(52,72,40,.9)';
+    for (let x = -160; x < 420; x += 9) for (const sg of [-1, 1]) { const [px, py] = P(x, sg * (sim.halfw(x) + 5)); ctx.beginPath(); ctx.arc(px, py, 5.5 * s, 0, 6.2832); ctx.fill(); }
+    if (mud > 0.05) { ctx.strokeStyle = `rgba(30,20,14,${0.2 * mud})`; ctx.lineWidth = Math.max(1, s * 0.5);
+      for (let x = -160; x < 440; x += 6) { const [a, b] = P(x, -sim.halfw(x)), [c, d] = P(x, sim.halfw(x)); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); } }
+    ctx.strokeStyle = 'rgba(226,205,160,.6)'; ctx.lineWidth = Math.max(1, s * 0.6);
+    for (const sg of [-1, 1]) { const [a, b] = P(270 - 6, sg * sim.CENTRE), [c, d] = P(270 - 6, sg * (sim.halfw(270) - 2)); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(241,230,210,.18)';
+    for (const sg of [-1, 1]) { const [a, b] = P(272, sg * sim.CENTRE), [c, d] = P(282, sg * (sim.halfw(270) - 4)); ctx.fillRect(Math.min(a, c), Math.min(b, d), Math.abs(c - a), Math.abs(d - b)); }
+    const r = Math.max(1.1 * dpr, 0.34 * s), N = sim.N, X = sim.X, Y = sim.Y, ST = sim.ST;
+    const dot = (i) => { const px = (Y[i] - v.u0) * s, py = (v.top - X[i]) * s; if (px < -4 || py < -4 || px > cv.width + 4 || py > cv.height + 4) return; ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, 6.2832); };
+    for (const [want, col] of [[2, '#2a1512'], [1, '#8a3a2a'], [0, '#D8402C']]) { ctx.fillStyle = col; ctx.beginPath();
+      for (let i = 0; i < sim.FN; i++) { if (ST[i] !== want || sim.t < sim.BORN[i]) continue; dot(i); }
+      ctx.fill(); if (want === 2) { ctx.strokeStyle = 'rgba(241,230,210,.35)'; ctx.lineWidth = Math.max(0.6, 0.06 * s); ctx.stroke(); } }
+    ctx.fillStyle = '#F1E6D2'; ctx.beginPath(); for (let i = sim.FN; i < N; i++) if (ST[i] === 0) dot(i); ctx.fill();
+    if (picked >= 0) { const [px, py] = P(X[picked], Y[picked]); ctx.fillStyle = '#E2B65A'; ctx.beginPath(); ctx.arc(px, py, Math.max(r * 1.5, 2.5 * dpr), 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = '#E2B65A'; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.arc(px, py, Math.max(10 * dpr, r * 5), 0, 6.2832); ctx.stroke(); }
+  }
+  const fmt = n => Math.round(n).toLocaleString('en-GB');
+  const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  function readout() {
+    const T = sim.tally();
+    $('sDead').textContent = fmt(T.fd); $('kDead').textContent = `French dead (of ${fmt(T.french)})`;
+    $('sSplit').textContent = `${fmt(T.fa)} · ${fmt(T.fm)} · ${fmt(T.fc)}`;
+    const tot = Math.max(1, T.fd); $('pA').style.width = 100 * T.fa / tot + '%'; $('pM').style.width = 100 * T.fm / tot + '%'; $('pC').style.width = 100 * T.fc / tot + '%';
+    $('sEng').textContent = fmt(T.ed); $('sEsc').textContent = fmt(T.esc); $('sArr').textContent = fmt(sim.arrowsLeft);
+    $('clock').textContent = sim.t ? `Battle clock ${mmss(sim.t)}${sim.contact > 0 ? ' · first clash ' + mmss(sim.contact) : ''}` : 'Ready';
+    if (picked >= 0) showCert(picked, true);
+  }
+  function banner(msg) { const b = $('banner'); b.textContent = msg; b.classList.toggle('on', !!msg); }
+  function showCert(i, quiet) {
+    const c = sim && sim.cert(i); if (!c) { $('certBody').innerHTML = '<p class="empty">No such man. French men are numbered 0 to ' + (sim.FN - 1).toLocaleString('en-GB') + '.</p>'; return; }
+    const sideways = Math.abs(c.y - c.y0), causes = { 1: 'ARROW', 2: 'HAND TO HAND', 3: 'CRUSHED' };
+    let status;
+    if (c.st === 2) status = `<span class="stamp">${causes[c.cause]}</span>`;
+    else if (c.st === 3) status = '<p style="margin-top:12px;font-weight:800">Walked away alive, too exhausted to go on.</p>';
+    else if (sim.t < c.born) status = '<p style="margin-top:12px;font-weight:800">Still waiting in the second line.</p>';
+    else status = `<p style="margin-top:12px;font-weight:800">${c.st === 1 ? 'Down in the press, still alive' : 'Still on his feet'}${ended ? ' when the fighting ended' : ''}.</p>`;
+    const rows = [
+      ['Started', `${Math.round(Math.abs(c.y0))} m ${c.y0 < 0 ? 'left' : 'right'} of the centre of the field`],
+      ['Pushed sideways', `${Math.round(sideways)} m`],
+      ['Arrows', c.wounds ? `${c.wounds} hit${c.wounds > 1 ? 's' : ''}, none went through` : (c.cause === 1 && c.st === 2 ? 'one went through' : 'not hit')],
+      ['Reached the line', c.tline ? `minute ${mmss(c.tline)}` : '—'],
+      ['Went down', c.tfall ? `minute ${mmss(c.tfall)}` : '—'],
+      ['Died', c.st === 2 ? `minute ${mmss(c.td)}` : '—'],
+    ];
+    $('certBody').innerHTML = `<div class="no">No. ${c.i}</div><div class="who">French man-at-arms · ${c.line}</div><dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${status}`;
+    if (!quiet) $('pickNo').value = c.i;
+  }
+  function reset() {
+    sim = Agincourt.create(st); ended = false; playing = false; $('playTxt').textContent = 'Fight'; banner('');
+    $('seed').textContent = st.seed; readout(); draw();
+    if (picked >= 0) showCert(picked, true);
+  }
+  function syncUI() {
+    $('wet').value = st.wet; $('arr').value = st.arrows; $('gap').value = st.gap; $('push').value = st.push;
+    $('vWet').textContent = st.wet >= 0.95 ? 'Soaked plough' : st.wet <= 0.05 ? 'Dry' : Math.round(st.wet * 100) + '% wet';
+    $('vArr').textContent = st.arrows ? `${st.arrows} each · ${fmt(st.arrows * 5000)}` : 'None';
+    $('vGap').textContent = st.gap >= 1100 ? '1,100 m · no funnel' : `${fmt(st.gap)} m`;
+    $('vPush').textContent = st.push.toFixed(2);
+    document.querySelectorAll('[data-sec]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sec === st.second)));
+    document.querySelectorAll('.presets [data-p]').forEach(b => { const p = PRESETS[b.dataset.p];
+      b.setAttribute('aria-pressed', String(Object.keys(p).every(k => Math.abs(p[k] - st[k]) < 1e-6))); });
+  }
+  function loop() {
+    if (playing && sim && !sim.done) {
+      const t0 = performance.now();
+      for (let k = 0; k < speed && !sim.done; k++) { sim.step(); if (performance.now() - t0 > 28) break; }
+      readout();
+      if (sim.done) { playing = false; ended = true; $('playTxt').textContent = 'Fight again'; const T = sim.tally();
+        banner(sim.broke ? 'The English line broke.' : `Over. ${fmt(T.fd)} French dead, ${fmt(T.fc)} of them crushed. ${fmt(T.ed)} English dead.`); readout(); }
+    }
+    draw(); requestAnimationFrame(loop);
+  }
+  // controls
+  const onSet = () => { syncUI(); reset(); };
+  $('wet').addEventListener('input', e => { st.wet = +e.target.value; onSet(); });
+  $('arr').addEventListener('input', e => { st.arrows = +e.target.value; onSet(); });
+  $('gap').addEventListener('input', e => { st.gap = +e.target.value; onSet(); });
+  $('push').addEventListener('input', e => { st.push = +e.target.value; onSet(); });
+  document.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', () => { st.second = +b.dataset.sec; onSet(); }));
+  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { Object.assign(st, PRESETS[b.dataset.p]); onSet();
+    if (b.classList.contains('card')) document.getElementById('lab').scrollIntoView({ behavior: 'smooth' }); }));
+  $('newseed').addEventListener('click', () => { st.seed++; reset(); });
+  $('play').addEventListener('click', () => { if (sim.done) reset(); playing = !playing; $('playTxt').textContent = playing ? 'Pause' : 'Fight'; if (playing) banner(''); });
+  $('restart').addEventListener('click', reset);
+  document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => { speed = +b.dataset.speed;
+    document.querySelectorAll('[data-speed]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { view = b.dataset.view; follow = false;
+    document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); }));
+  $('share').addEventListener('click', async () => {
+    const q = new URLSearchParams({ wet: st.wet, arrows: st.arrows, gap: st.gap, second: st.second, push: st.push, seed: st.seed });
+    const url = location.origin + location.pathname + '?' + q.toString();
+    try { await navigator.clipboard.writeText(url); banner('Link copied.'); } catch (e) { banner(url); }
+    setTimeout(() => banner(''), 2500);
+  });
+  cv.addEventListener('click', e => {
+    const rct = cv.getBoundingClientRect(), v = win(), s = rct.width / v.w;
+    const my = v.u0 + (e.clientX - rct.left) / s, mx = v.top - (e.clientY - rct.top) / s;
+    let best = -1, bd = (8 / s) ** 2 + 4;
+    for (let i = 0; i < sim.FN; i++) { if (sim.t < sim.BORN[i] || sim.ST[i] === 3) continue; const dx = sim.X[i] - mx, dy = sim.Y[i] - my, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
+    if (best >= 0) { picked = best; showCert(best); draw(); }
+  });
+  $('pickBtn').addEventListener('click', () => { const i = Math.round(+$('pickNo').value); if (i >= 0 && i < sim.FN) { picked = i; showCert(i); draw(); } else showCert(-1); });
+  $('pickNo').addEventListener('keydown', e => { if (e.key === 'Enter') $('pickBtn').click(); });
+  $('followBtn').addEventListener('click', () => { const i = Math.round(+$('pickNo').value); if (!(i >= 0 && i < sim.FN)) return showCert(-1);
+    picked = i; follow = true; view = 'follow'; document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    showCert(i); document.getElementById('lab').scrollIntoView({ behavior: 'smooth' }); if (!playing && !sim.done) $('play').click(); });
+  window.addEventListener('resize', size);
+  syncUI(); reset(); size(); requestAnimationFrame(loop);
+})();
+
+</script>
+</body>
+</html>
