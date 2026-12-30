@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race the clock at Hastings · Dotlegion</title>
+<meta name="description" content="Play the Hastings simulation from Dotlegion's fourth episode. Flatten the hill, stop the chasing, bring Harold's missing men, and see whether the English shield wall is still standing at 5 o'clock.">
+<meta name="theme-color" content="#6E1B12">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://dotlegion.co.uk/hastings/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Race the clock at Hastings · Dotlegion">
+<meta property="og:description" content="7,000 English on a ridge, 7,500 Normans, and a sunset. Is the shield wall still standing at 5 o'clock?">
+<meta property="og:url" content="https://dotlegion.co.uk/hastings/">
+<meta property="og:image" content="https://dotlegion.co.uk/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&display=swap">
+<style>
+:root{color-scheme:dark;--red:#6E1B12;--red2:#842318;--deep:#1E1513;--bone:#F1E6D2;--black:#160F0C;--dusk:#EBD3C6;--bright:#B42A1B;--line:rgba(241,230,210,.14);--max:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--bone);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.wm{font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.wm i{display:inline-block;width:.44em;height:.44em;border-radius:50%;background:currentColor;margin:0 .1em;vertical-align:.05em}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+header{padding:18px 0;background:var(--red)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px}
+.brand svg{width:32px;height:32px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{font-weight:500;text-decoration:none;padding:9px 14px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center}
+nav a:hover{background:rgba(241,230,210,.1)}
+nav .yt{background:var(--bone);color:var(--black);font-weight:800}
+@media(max-width:600px){nav a.opt{display:none}}
+.intro{background:var(--red);padding:26px 0 34px}
+.intro .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dusk);font-weight:500}
+.intro h1{font-size:clamp(34px,4.6vw,56px);margin-top:8px}
+.intro p{color:var(--dusk);max-width:62ch;margin-top:12px;font-size:17px}
+.watch{display:inline-flex;align-items:center;gap:10px;padding:0 20px;min-height:46px;border-radius:999px;border:2px solid rgba(241,230,210,.55);text-decoration:none;font-weight:800}
+.watch:hover{border-color:var(--bone)}
+.lab{padding:28px 0 64px}
+.lab .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+@media(max-width:980px){.lab .wrap{grid-template-columns:minmax(0,1fr)}}
+.field{position:relative;background:#1A1411;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:12px}
+.sun{background:rgba(22,15,12,.62);border-radius:14px;padding:8px 14px 10px;text-align:center;width:min(250px,42%)}
+.sun canvas{width:100%;height:auto;display:block}
+.clock{font-weight:800;font-size:clamp(22px,3vw,34px);line-height:1;margin-top:-6px}
+.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dusk);opacity:.8}
+.stand{background:rgba(22,15,12,.62);border-radius:14px;padding:10px 16px;text-align:right}
+.stand .big{font-weight:800;font-size:clamp(24px,3.4vw,40px);line-height:1.05}
+.banner{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);background:rgba(22,15,12,.86);border:1px solid var(--line);border-radius:14px;padding:12px 20px;font-weight:800;font-size:clamp(16px,2.2vw,24px);text-align:center;max-width:90%}
+.banner.red{border-color:var(--bright)}
+.banner.gold{border-color:#E0A84A}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dusk)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.bar button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:rgba(241,230,210,.06);cursor:pointer;font-weight:500}
+.bar button.primary{background:var(--bone);color:var(--black);font-weight:800;border:0}
+.bar select,.runno input{background:var(--black);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px}
+.runno input{width:84px}
+.spd,.runno{color:var(--dusk);font-size:14px}
+.panel{background:#24191A;border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h2{font-size:24px}
+.note{color:var(--dusk);font-size:14px;margin:6px 0 14px}
+.tg label{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;align-items:center}
+.tg input{width:20px;height:20px;accent-color:#B42A1B;grid-row:span 2}
+.tg span{grid-column:2;font-size:13px;color:var(--dusk)}
+.sl{padding:12px 0;border-top:1px solid var(--line)}
+.sl label{display:flex;justify-content:space-between}
+.sl input{width:100%;accent-color:#E0A84A;margin-top:8px}
+.hint{display:block;font-size:12px;color:var(--dusk);margin-top:4px}
+.my{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.my h3{font-size:16px}
+.my ol{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--dusk);max-height:220px;overflow:auto}
+.my li b{color:var(--bone)}
+.my .empty{list-style:none;margin-left:-20px}
+.info{padding:56px 0;background:#1A1210}
+.info h2,.how h2{font-size:clamp(26px,3vw,36px)}
+.lead{color:var(--dusk);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.card{background:#24191A;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--dusk)}
+.card b{color:var(--bone);font-size:16px}
+.card .n{font-size:34px;font-weight:800;color:#E0A84A}
+.how{padding:56px 0 72px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:18px;color:var(--dusk)}
+footer{padding:28px 0;border-top:1px solid var(--line);font-size:14px;color:var(--dusk)}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+@media(max-width:600px){.field{aspect-ratio:4/5}.sun{width:48%;padding:6px 8px}.stand{padding:8px 10px}.legend{font-size:10px;gap:8px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="mark" viewBox="36 36 128 128">
+<g fill="#E2CDA0"><circle cx="54.6" cy="100.0" r="2.18" opacity="0.3"/><circle cx="57.5" cy="84.0" r="2.77" opacity="0.43"/><circle cx="65.8" cy="70.0" r="3.28" opacity="0.53"/><circle cx="78.6" cy="59.9" r="3.76" opacity="0.62"/><circle cx="94.1" cy="54.9" r="4.23" opacity="0.7"/><circle cx="110.3" cy="55.7" r="4.69" opacity="0.78"/><circle cx="125.2" cy="62.2" r="5.14" opacity="0.86"/><circle cx="136.9" cy="73.5" r="5.58" opacity="0.93"/><circle cx="143.9" cy="88.2" r="6.02"/><circle cx="57.5" cy="116.0" r="2.77" opacity="0.43"/><circle cx="65.8" cy="130.0" r="3.28" opacity="0.53"/><circle cx="78.6" cy="140.1" r="3.76" opacity="0.62"/><circle cx="94.1" cy="145.1" r="4.23" opacity="0.7"/><circle cx="110.3" cy="144.3" r="4.69" opacity="0.78"/><circle cx="125.2" cy="137.8" r="5.14" opacity="0.86"/><circle cx="136.9" cy="126.5" r="5.58" opacity="0.93"/><circle cx="143.9" cy="111.8" r="6.02"/></g>
+<g fill="#140C0A"><circle cx="88.7" cy="88.7" r="3.97"/><circle cx="100.0" cy="88.7" r="3.97"/><circle cx="111.3" cy="88.7" r="3.97"/><circle cx="88.7" cy="100.0" r="3.97"/><circle cx="100.0" cy="100.0" r="3.97"/><circle cx="111.3" cy="100.0" r="3.97"/><circle cx="88.7" cy="111.3" r="3.97"/><circle cx="100.0" cy="111.3" r="3.97"/><circle cx="111.3" cy="111.3" r="3.97"/></g>
+</symbol>
+</svg>
+
+<header>
+<div class="wrap">
+<a class="brand wm" href="/" aria-label="Dotlegion home"><svg aria-hidden="true"><use href="#mark" width="100%" height="100%"/></svg><span>d<i></i>tlegion</span></a>
+<nav aria-label="Main">
+<a class="opt" href="#results">What the video found</a>
+<a class="opt" href="#how">How it works</a>
+<a class="yt" href="https://www.youtube.com/@DotLegion?sub_confirmation=1">Subscribe</a>
+</nav>
+</div>
+</header>
+<section class="intro">
+<div class="wrap">
+<div>
+<div class="kicker">Episode 4 · Hastings, 14 October 1066</div>
+<h1>Race the clock at Hastings</h1>
+<p>7,000 English on a ridge, 7,500 Normans in the valley, and one question: is the English shield wall still standing at 5 o'clock? Change the battle, then watch the sun go down.</p>
+</div>
+<a class="watch" href="https://youtu.be/C137Uy3UC8c" id="watchlink">▶ Watch the episode</a>
+</div>
+</section>
+
+<section class="lab">
+<div class="wrap">
+<div class="stagecol">
+<div class="field" id="field">
+<canvas id="cv" aria-label="The battlefield, seen from above. Cream dots are the English, red dots the Normans."></canvas>
+<div class="hud">
+<div class="sun"><canvas id="suncv" width="460" height="230" aria-hidden="true"></canvas><div class="clock" id="clock">9:00</div><div class="lbl">the sun</div></div>
+<div class="stand"><div class="lbl">English standing</div><div class="big" id="standing">7,000</div><div class="lbl" id="sub">of 7,000</div></div>
+</div>
+<div class="banner" id="banner" hidden></div>
+<div class="legend"><span><i style="background:#F1E6D2"></i>English</span><span><i style="background:#C43828"></i>Normans</span><span><i style="background:#962C22;width:14px;height:14px"></i>Horsemen</span><span><i style="background:#E0A84A"></i>Out of the wall</span></div>
+</div>
+<div class="bar">
+<button id="play" class="primary">▶ Start the battle</button>
+<button id="reset">New run</button>
+<label class="spd">Speed <select id="speed"><option value="1">Watch</option><option value="3" selected>Fast</option><option value="12">Very fast</option></select></label>
+<span class="runno">Run <input id="seed" type="number" min="1" max="9999" value="1" aria-label="Run number"></span>
+</div>
+</div>
+
+<aside class="panel">
+<h2>Change the battle</h2>
+<p class="note">Each switch is one of the tests from the video. Nothing else changes.</p>
+<div class="tg"><label><input type="checkbox" id="slope" checked> <b>The ridge</b><span>Turn off to fight on flat ground</span></label></div>
+<div class="tg"><label><input type="checkbox" id="chase" checked> <b>English chase</b><span>Turn off for perfect discipline</span></label></div>
+<div class="tg"><label><input type="checkbox" id="feign" checked> <b>Feigned flights</b><span>William's famous trick, twice in the afternoon</span></label></div>
+<div class="tg"><label><input type="checkbox" id="high" checked> <b>High arrows late in the day</b></label></div>
+<div class="tg"><label><input type="checkbox" id="fresh"> <b>Fresh legs</b><span>No Stamford Bridge, no march south</span></label></div>
+<div class="sl"><label for="extra"><b>Harold's missing men</b> <output id="extraout">+0</output></label><input type="range" id="extra" min="0" max="4000" step="500" value="0"></div>
+<div class="sl"><label for="brk"><b>Breaking point</b> <output id="brkout">6 in 10</output></label><input type="range" id="brk" min="50" max="70" step="5" value="60"><span class="hint">How many men the English can lose before they break. Nobody recorded it: this is the model's assumption.</span></div>
+<div class="my" id="my"><h3>Your runs</h3><ol id="runs"><li class="empty">Start the battle to see your result here.</li></ol></div>
+</aside>
+</div>
+</section>
+
+<section class="info" id="results">
+<div class="wrap">
+<h2>What the video found</h2>
+<p class="lead">Same rules every time. Each row is the real model, run with different starting luck.</p>
+<div class="grid">
+<div class="card"><b>History</b><span class="n">4 of 10</span><span>still standing at 5:00. The others broke between 3:29 and 4:53.</span></div>
+<div class="card"><b>No feigned flights</b><span class="n">2 of 6</span><span>standing, the same as history with the same starts.</span></div>
+<div class="card"><b>Nobody chases</b><span class="n">0 of 6</span><span>All broke, most around 3:20, about an hour earlier.</span></div>
+<div class="card"><b>Flat ground</b><span class="n">1 of 6</span><span>4 broke by quarter past 2. The hill was worth 2+ hours.</span></div>
+<div class="card"><b>Fresh legs</b><span class="n">0 of 6</span><span>Rested men chased further: about 610 died off the ridge, against about 90.</span></div>
+<div class="card"><b>+3,000 men</b><span class="n">5 of 6</span><span>standing at 5:00. One run threw it away before 10 in the morning.</span></div>
+</div>
+</div>
+</section>
+
+<section class="how" id="how">
+<div class="wrap">
+<h2>How it works</h2>
+<div class="cols">
+<p>One dot is one man. The English stand in a wall about half a mile long on a ridge with a slope of about 1 in 12 below it. A man in the wall is hard to kill while there are men beside and behind him. The Normans attack uphill in waves, fall back, rest and come again. When they fall back, some English break ranks and chase, and Norman horsemen ride down anyone caught on the open slope.</p>
+<p>The English break when they have lost about 6 men in 10. Nobody recorded that number; it is the model's assumption, and you can move it above. The model was adjusted once, so that a normal run ends late in the day with about 2,000 Normans and twice as many English dead, and then locked.</p>
+<p>The finish line is 5 o'clock. On 14 October 1066 the sun set at Battle at about quarter to 5, and it was too dark to fight by around 20 past. Sources: William of Poitiers, the Anglo-Saxon Chronicle, John of Worcester, the Carmen de Hastingae Proelio; army sizes and casualties are modern estimates. This page runs the same model as the video in your browser, so your numbers will wander a little from run to run.</p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<a class="wm" href="/" style="text-decoration:none">d<i style="background:var(--bright)"></i>tlegion</a>
+<span><a href="/cannae/">Play Cannae</a></span>
+<span><a href="/thermopylae/">Play Thermopylae</a></span>
+<span><a href="/agincourt/">Play Agincourt</a></span>
+<span><a href="https://www.youtube.com/@DotLegion">YouTube · @DotLegion</a></span>
+<span>© 2026 Dotlegion. All rights reserved.</span>
+</div>
+</footer>
+<script>
+// Dotlegion Ep004 · Hastings, 14 October 1066 — the same model as the video, in JavaScript.
+// One dot = one man. x = metres north (uphill to the English), y = along the ridge; English front at x = 0.
+(function (root) {
+'use strict';
+const ALIVE = 0, DEAD = 1, GONE = 2;
+const EH = 0, EF = 1, HAROLD = 2, NA = 3, NI = 4, NC = 5;
+const M_LINE = 0, M_CHASE = 1, M_RETURN = 2, M_ROUT = 3;
+const U_WAIT = 0, U_ADV = 1, U_FIGHT = 2, U_BACK = 3, U_REST = 4, U_FEIGN = 5, U_POISE = 6, U_HUNT = 7, U_PURSUE = 8;
+const K_WALL = 0, K_OUT = 1, K_ROUT = 2, K_ARROW = 3;
+const W0 = 800, HALF = W0 / 2, DUSK = 8 * 3600, GX0 = -320, GY0 = -440, CS = 2, GW = 260, GH = 440, NSEG = 150, DT = 0.5;
+const BASE = 0.00045, PCH = 0.02, CON = 8;
+
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+class Hastings {
+  constructor(opt) {
+    const o = Object.assign({ seed: 1, slope: 1, chase: 1, feign: 1, fresh: 0, extra: 0, archers: 1, high: 1, breakAt: 0.6 }, opt || {});
+    this.o = o; const ur = this.ur = mulberry32(o.seed * 2654435761 >>> 0);
+    for (let k = 0; k < 10; k++) ur();
+    this.MK = 0.6 / o.breakAt;   // English break when M = 1 - MK*lost < 0.4  ->  lost = breakAt
+    const MAX = 7000 + o.extra + 8000;
+    const F = n => new Float32Array(n), I = n => new Int32Array(n);
+    Object.assign(this, { x: F(MAX), y: F(MAX), vx: F(MAX), vy: F(MAX), E: F(MAX), hy: F(MAX), hx: F(MAX), tm: F(MAX), td: F(MAX),
+      side: I(MAX), ty: I(MAX), st: I(MAX), mode: I(MAX), unit: I(MAX), cause: I(MAX), tgt: I(MAX) });
+    this.head = new Int32Array(GW * GH); this.nxt = new Int32Array(MAX);
+    this.segc = F(NSEG); this.segflee = I(NSEG); this.segch = F(NSEG); this.segn = F(NSEG);
+    this.U = []; this.N = 0;
+    const nEng = 7000 + o.extra, files = Math.floor(W0 / 0.8), hc = 2000; this.E0 = 0;
+    for (let i = 0; i < nEng; i++) { const f = i % files, r = Math.floor(i / files);
+      const y = -HALF + (f + 0.5) * (W0 / files) + (ur() - 0.5) * 0.2, x = 0.4 + r * 0.85 + (ur() - 0.5) * 0.2;
+      const j = this.add(1, i < hc ? EH : EF, x, y, -1); this.E[j] = o.fresh ? 1.0 : 0.8; }
+    this.EN = this.N; this.harold = this.add(1, HAROLD, 8, 0, -1);
+    const divlo = [-HALF, -HALF / 3, HALF / 3], divhi = [-HALF / 3, HALF / 3, HALF];
+    const divA = [400, 700, 400], divI = [1200, 1600, 1200], divC = [500, 1000, 500];
+    this.N0 = this.N; this.divA = divA;
+    for (let d = 0; d < 3; d++) {
+      if (o.archers) { const u = this.addU(NA, d, divlo[d], divhi[d], -190); for (let i = 0; i < divA[d]; i++) { const y = divlo[d] + (divhi[d] - divlo[d]) * ur(); this.add(0, NA, -190 - 4 * ur(), y, u); } }
+      for (let g = 0; g < 2; g++) { const lo = divlo[d] + (divhi[d] - divlo[d]) * g / 2, hi = divlo[d] + (divhi[d] - divlo[d]) * (g + 1) / 2;
+        const u = this.addU(NI, d, lo, hi, -205), fl = Math.floor((hi - lo) / 0.9); for (let i = 0; i < divI[d] / 2; i++) this.add(0, NI, -205 - Math.floor(i / fl), lo + ((i % fl) + 0.5) * 0.9, u); }
+      { const u = this.addU(NC, d, divlo[d], divhi[d], -240), fl = Math.floor((divhi[d] - divlo[d]) / 1.6); for (let i = 0; i < divC[d]; i++) this.add(0, NC, -240 - Math.floor(i / fl) * 3, divlo[d] + ((i % fl) + 0.5) * 1.6, u); }
+    }
+    for (let i = this.N0; i < this.N; i++) this.U[this.unit[i]].n0++;
+    this.t = 0; this.step_ = 0; this.M = 1; this.tRout = -1; this.tHarold = -1; this.feigns = 0; this.tFeign = [4.6 * 3600, 5.8 * 3600];
+    this.arrows = [0, 1, 2].map(d => o.archers ? divA[d] * 40 : 0);
+    this.deadOut = 0; this.deadWall = 0; this.deadArrow = 0; this.deadRout = 0; this.norDead = 0; this.done = false;
+    this.history = [];   // [clock hours, English standing]
+  }
+  add(side, ty, x, y, unit) { const i = this.N++; this.x[i] = x; this.y[i] = y; this.hx[i] = x; this.hy[i] = y; this.side[i] = side; this.ty[i] = ty; this.E[i] = 1; this.unit[i] = unit; this.tgt[i] = -1; this.st[i] = ALIVE; this.mode[i] = 0; return i; }
+  addU(ty, div, ylo, yhi, hx) { this.U.push({ ty, div, ylo, yhi, homex: hx, st: U_WAIT, t0: 0, n0: 0, alive: 0, Esum: 0, jt: this.ur() * 600, je: 0.36 + 0.12 * this.ur() }); return this.U.length - 1; }
+  grade(x) { return (this.o.slope && x < 0 && x > -260) ? 0.08 : 0; }
+  seg(y) { const s = Math.floor((y + HALF) / (W0 / NSEG)); return s < 0 ? 0 : s >= NSEG ? NSEG - 1 : s; }
+  grid() { const h = this.head; h.fill(-1);
+    for (let i = 0; i < this.N; i++) { if (this.st[i] !== ALIVE) continue; const cx = Math.floor((this.x[i] - GX0) / CS), cy = Math.floor((this.y[i] - GY0) / CS);
+      if (cx < 0 || cy < 0 || cx >= GW || cy >= GH) continue; const c = cy * GW + cx; this.nxt[i] = h[c]; h[c] = i; } }
+  clock() { return 9 + this.t / 3600; }
+  englishStanding() { let n = 0; for (let i = this.E0; i < this.EN; i++) if (this.st[i] === ALIVE && this.mode[i] !== M_ROUT) n++; return n; }
+  step() {
+    if (this.done) return;
+    const o = this.o, ur = this.ur, dt = DT, t = this.step_ * dt; this.t = t;
+    const { x, y, vx, vy, E, hy, hx, tm, side, ty, st, mode, unit, cause, tgt, head, nxt, segc, segflee, segch, segn, U, N0, E0, EN, N } = this;
+    this.grid();
+    for (const q of U) { q.alive = 0; q.Esum = 0; }
+    for (let i = N0; i < N; i++) if (st[i] === ALIVE) { U[unit[i]].alive++; U[unit[i]].Esum += E[i]; }
+    segc.fill(0); let out = 0;
+    for (let i = E0; i < EN; i++) { if (st[i] !== ALIVE) continue; if (mode[i] === M_LINE && x[i] > -4 && x[i] < 14) segc[this.seg(y[i])] += 1; if (mode[i] === M_CHASE || mode[i] === M_RETURN) out++; }
+    this.out = out;
+    segflee.fill(-1); segch.fill(0); segn.fill(0);
+    for (let i = N0; i < N; i++) { if (st[i] !== ALIVE || x[i] < -45 || x[i] > 0) continue; const s2 = U[unit[i]].st;
+      if ((s2 === U_BACK || s2 === U_FEIGN) && ty[i] !== NA) { const g2 = this.seg(y[i]); if (segflee[g2] < 0 || ur() < 0.3) segflee[g2] = i; } }
+    for (let i = E0; i < EN; i++) { if (st[i] !== ALIVE) continue; const g2 = this.seg(hy[i]); segn[g2] += 1; if (mode[i] === M_CHASE) segch[g2] += 1; }
+    if (this.tRout < 0) for (const q of U) { const mE = q.alive ? q.Esum / q.alive : 0, tin = t - q.t0, st0 = q.st;
+      if (q.ty === NA) {
+        if (q.st === U_WAIT && t > 60) { q.st = U_ADV; q.t0 = t; }
+        else if (q.st === U_FIGHT && (this.arrows[q.div] <= 0 || (tin > 1500 && !(o.high && t > 6 * 3600)))) { q.st = U_BACK; q.t0 = t; }
+        else if (q.st === U_REST && o.high && t > 6 * 3600 && this.arrows[q.div] > 0) { q.st = U_ADV; q.t0 = t; }
+      } else if (q.ty === NI) {
+        if (q.st === U_WAIT && t > 1500 + q.jt) { q.st = U_ADV; q.t0 = t; }
+        else if (q.st === U_FIGHT && (mE < q.je || q.alive < 0.45 * q.n0 || tin > 1500)) { q.st = U_BACK; q.t0 = t; }
+        else if (q.st === U_REST && tin > 900 + q.jt && mE > 0.65 && q.alive > 0.25 * q.n0) { q.st = U_ADV; q.t0 = t; }
+      } else if (q.ty === NC) {
+        if (q.st === U_WAIT && t > 2400 + q.jt) { q.st = U_ADV; q.t0 = t; }
+        else if (q.st === U_FIGHT && (tin > 420 || mE < 0.45)) { q.st = U_BACK; q.t0 = t; }
+        else if (q.st === U_REST && tin > 1500 && mE > 0.6 && q.alive > 0.25 * q.n0) { q.st = U_ADV; q.t0 = t; }
+        else if ((q.st === U_REST || q.st === U_BACK || (q.st === U_WAIT && t > 2400)) && o.chase && out > 8) { q.st = U_HUNT; q.t0 = t; }
+        else if (q.st === U_HUNT && (out < 10 || tin > 300)) { q.st = U_BACK; q.t0 = t; }
+      }
+      if (q.st !== st0) continue;
+      if (q.st === U_ADV && tin > (q.ty === NC ? 150 : 400)) { q.st = U_FIGHT; q.t0 = t; }
+      if (q.st === U_BACK && tin > 150) { q.st = U_REST; q.t0 = t; }
+      if (q.st === U_FEIGN && tin > 75) { q.st = U_ADV; q.t0 = t; }
+      if (q.st === U_POISE && tin > 75) { q.st = U_HUNT; q.t0 = t; }
+    }
+    if (o.feign && this.feigns < 2 && t > this.tFeign[this.feigns] && this.tRout < 0) {
+      let best = -1, bE = 0; U.forEach((q, u) => { if (q.ty === NI && q.st === U_FIGHT) { const mE = q.Esum / (q.alive + 1); if (mE > bE) { bE = mE; best = u; } } });
+      if (best >= 0) { U[best].st = U_FEIGN; U[best].t0 = t; for (const q of U) if (q.ty === NC && q.div === U[best].div) { q.st = U_POISE; q.t0 = t; } this.feigns++; }
+    }
+    if (o.archers) for (const q of U) { if (q.ty !== NA || q.st !== U_FIGHT || this.tRout >= 0) continue;
+      const d = q.div, shots = Math.floor(q.alive * (5 / 60) * dt + ur()), high = o.high && t > 6 * 3600;
+      for (let k = 0; k < shots && this.arrows[d] > 0; k++) { this.arrows[d]--;
+        const yy = q.ylo + (q.yhi - q.ylo) * ur(), txx = high ? 3 + 10 * ur() : 0.6 + 1.5 * ur();
+        const cx = Math.floor((txx - GX0) / CS), cy = Math.floor((yy - GY0) / CS); if (cx < 0 || cy < 0 || cx >= GW || cy >= GH) continue;
+        let hit = head[cy * GW + cx]; while (hit >= 0 && side[hit] !== 1) hit = nxt[hit]; if (hit < 0) continue;
+        if (ur() < (high ? 0.03 : 0.004)) { st[hit] = DEAD; this.td[hit] = t; cause[hit] = K_ARROW; this.deadArrow++; if (hit === this.harold) this.tHarold = t; }
+        else if (ur() < 0.05) E[hit] -= 0.02;
+      } }
+    const fj = new Int32Array(8);
+    for (let i = 0; i < N; i++) { if (st[i] !== ALIVE) continue;
+      if (side[i] === 1 && mode[i] === M_LINE && x[i] > 5 && ((i + this.step_) & 3) && this.tRout < 0) continue;
+      let tx = x[i], tyy = y[i], vmax = 1.3, engage = true;
+      if (side[i] === 1) {
+        if (this.tRout >= 0) mode[i] = M_ROUT;
+        if (mode[i] === M_LINE) {
+          const s = this.seg(y[i]), l = s > 0 ? segc[s - 1] : 1e9, rr = s < NSEG - 1 ? segc[s + 1] : 1e9;
+          tx = 0.3; tyy = y[i] + (l < segc[s] - 1 ? -2 : 0) + (rr < segc[s] - 1 ? 2 : 0);
+          if (Math.abs(y[i]) > HALF - 1) tyy = Math.sign(y[i]) * (HALF - 2);
+          if (ty[i] === HAROLD) { tx = 8; tyy = 0; }
+          vmax = 0.8;
+        } else if (mode[i] === M_CHASE) {
+          let b = tgt[i];
+          if (x[i] < -130 || E[i] < 0.25 || t - tm[i] > 180) mode[i] = M_RETURN;
+          else { if (b < 0 || st[b] !== ALIVE) { b = tgt[i] = segflee[this.seg(y[i])]; }
+            if (b < 0) mode[i] = M_RETURN; else { tx = x[b]; tyy = y[b]; vmax = 2.6; } }
+        }
+        if (mode[i] === M_RETURN) { tx = 0.5; tyy = hy[i]; vmax = 1.6; if (x[i] > -1.5) mode[i] = M_LINE; }
+        if (mode[i] === M_ROUT) { tx = x[i] + 50; tyy = y[i]; vmax = 2.4; engage = false; if (x[i] > 140) { st[i] = GONE; continue; } }
+      } else {
+        const q = U[unit[i]];
+        switch (q.st) {
+          case U_WAIT: case U_REST: tx = hx[i] + (q.st === U_REST ? 110 : 0); tyy = hy[i]; vmax = 1; engage = false;
+            if (Math.abs(x[i] - tx) < 0.5 && Math.abs(y[i] - hy[i]) < 0.5) { vx[i] = vy[i] = 0; E[i] = Math.min(1, E[i] + 0.00012 * dt); continue; } break;
+          case U_BACK: tx = hx[i] + 110; tyy = hy[i]; vmax = ty[i] === NC ? 3 : 1.6; engage = false; break;
+          case U_FEIGN: tx = -150; tyy = y[i]; vmax = ty[i] === NC ? 4 : 2.4; engage = false; break;
+          case U_POISE: tx = -125; tyy = Math.min(q.yhi, Math.max(q.ylo, y[i])); vmax = 3; engage = false; break;
+          case U_ADV: case U_FIGHT: tx = ty[i] === NA ? -55 : 0.5; tyy = Math.min(q.yhi - 1, Math.max(q.ylo + 1, y[i])); vmax = ty[i] === NC ? 4 : 1.3; if (ty[i] === NA) engage = false; break;
+          case U_HUNT: { let bd = 1e9, bj = -1;
+            for (let k = 0; k < 40; k++) { const j = E0 + Math.floor(ur() * (EN - E0)); if (st[j] !== ALIVE || (mode[j] !== M_CHASE && mode[j] !== M_RETURN)) continue;
+              const d2 = (x[j] - x[i]) ** 2 + (y[j] - y[i]) ** 2; if (d2 < bd) { bd = d2; bj = j; } }
+            const tg = tgt[i]; if (tg >= 0 && st[tg] === ALIVE && (mode[tg] === M_CHASE || mode[tg] === M_RETURN)) bj = tg; tgt[i] = bj;
+            if (bj >= 0) { tx = x[bj]; tyy = y[bj]; } else { tx = q.homex; tyy = y[i]; } vmax = 5; break; }
+          case U_PURSUE: tx = x[i] + 60; tyy = y[i]; vmax = ty[i] === NC ? 5 : 2; break;
+        }
+        if (this.tRout >= 0) { tyy = y[i]; tx = x[i] + 60; vmax = ty[i] === NC ? 5 : 2; engage = true; }
+        if (ty[i] === NC && (q.st === U_ADV || q.st === U_FIGHT)) tx = 0.5;
+      }
+      const g = this.grade(x[i]); const dx = tx - x[i], dy = tyy - y[i], d = Math.sqrt(dx * dx + dy * dy) + 1e-5;
+      const up = dx > 0 ? g : -g * 0.3; let v = vmax * (0.45 + 0.55 * E[i]) * (1 - 4.5 * up); if (d < 0.6) v *= d / 0.6;
+      let fx = (dx / d * v - vx[i]) * 2.5, fy = (dy / d * v - vy[i]) * 2.5;
+      const rad = ty[i] === NC ? 0.75 : 0.32, cx = Math.floor((x[i] - GX0) / CS), cy = Math.floor((y[i] - GY0) / CS);
+      let foes = 0;
+      for (let qy = -1; qy <= 1; qy++) for (let qx = -1; qx <= 1; qx++) { const X = cx + qx, Y = cy + qy; if (X < 0 || Y < 0 || X >= GW || Y >= GH) continue;
+        for (let j = head[Y * GW + X]; j >= 0; j = nxt[j]) { if (j === i) continue;
+          const rx = x[i] - x[j], ry = y[i] - y[j], r2 = rx * rx + ry * ry; if (r2 < 1e-8) continue;
+          const rb = ty[j] === NC ? 0.75 : 0.32, rr2 = (rad + rb) * (rad + rb), reach = (ty[i] === NC || ty[j] === NC) ? 2.2 : 1.4;
+          if (side[j] !== side[i] && r2 < reach * reach) { if (foes < 8) fj[foes] = j; foes++; }
+          if (r2 < rr2) { const rr = Math.sqrt(r2), ov = (rad + rb) - rr, k = 35 * ov * (side[j] !== side[i] ? 0.6 : 1); fx += k * rx / rr; fy += k * ry / rr; } } }
+      if (x[i] > -60 && Math.abs(y[i]) > HALF + 3) fy -= 30 * Math.sign(y[i]) * (Math.abs(y[i]) - HALF - 3);
+      vx[i] += fx * dt; vy[i] += fy * dt;
+      let sp = Math.sqrt(vx[i] * vx[i] + vy[i] * vy[i]); const cap = vmax * 1.3; if (sp > cap) { vx[i] *= cap / sp; vy[i] *= cap / sp; }
+      const ox = x[i]; x[i] += vx[i] * dt; y[i] += vy[i] * dt;
+      let climb = (x[i] - ox) * g; if (climb < 0.002 * dt) climb = 0;
+      const drain = (foes && engage ? (side[i] === 0 ? 0.0003 : 0.0002) * dt : 0) + climb * 0.005 + sp * dt * 0.00004;
+      E[i] -= drain; if (!foes && sp < 0.4) E[i] += 0.00012 * dt; if (E[i] > 1) E[i] = 1; if (E[i] < 0.05) E[i] = 0.05;
+      if (side[i] === 1 && mode[i] === M_LINE && o.chase && x[i] < 6 && this.tRout < 0 && ty[i] !== HAROLD) {
+        const g2 = this.seg(y[i]), seen = segflee[g2];
+        if (seen >= 0) { const disc = ty[i] === EH ? 0.9 : 0.45, share = segch[g2] / (segn[g2] + 1);
+          if (ur() < dt * PCH * (1 - disc) * (1 + CON * share)) { mode[i] = M_CHASE; tgt[i] = seen; tm[i] = t; } }
+      }
+      if (foes && engage) { const j = fj[Math.floor(ur() * Math.min(foes, 8))];
+        if (st[j] === ALIVE) {
+          let pa = BASE * (0.35 + 0.65 * E[i]);
+          if (side[i] === 0) { if (this.grade(x[i]) > 0 && x[i] < x[j]) pa *= 0.65; if (ty[i] === NC) pa *= (side[j] === 1 && mode[j] === M_LINE) ? 0.55 : 4; if (ty[i] === NA) pa *= 0.3; }
+          else { pa *= ty[i] === EH ? 0.8 : 0.5; if (mode[i] === M_ROUT) pa *= 0.15; }
+          if (side[j] === 1) {
+            if (mode[j] === M_LINE) { let sup = 0; const bcx = Math.floor((x[j] - GX0) / CS), bcy = Math.floor((y[j] - GY0) / CS);
+              for (let qy = -1; qy <= 1; qy++) for (let qx = -1; qx <= 1; qx++) { const X = bcx + qx, Y = bcy + qy; if (X < 0 || Y < 0 || X >= GW || Y >= GH) continue;
+                for (let k = head[Y * GW + X]; k >= 0; k = nxt[k]) { if (k === j || side[k] !== 1 || mode[k] !== M_LINE || x[k] < x[j] - 0.3) continue;
+                  const ex = x[k] - x[j], ey = y[k] - y[j]; if (ex * ex + ey * ey < 2.56) sup++; } }
+              pa *= sup >= 5 ? 0.25 : sup >= 3 ? 0.7 : 1.8; }
+            else pa *= mode[j] === M_ROUT ? 15 : 12;
+            pa *= ty[j] === EH ? 0.75 : 1.15; if (x[i] > x[j] + 0.5) pa *= 3;
+          } else { const s = U[unit[j]].st; if (s === U_BACK || s === U_FEIGN) pa *= 1.8; if (ty[j] === NC) pa *= 0.8; }
+          if (ur() < pa * dt) { st[j] = DEAD; this.td[j] = t;
+            if (side[j] === 1) { cause[j] = this.tRout >= 0 ? K_ROUT : (mode[j] === M_LINE ? K_WALL : K_OUT);
+              if (cause[j] === K_OUT) this.deadOut++; else if (cause[j] === K_WALL) this.deadWall++; else this.deadRout++;
+              if (j === this.harold) this.tHarold = t; } else this.norDead++; }
+        } }
+    }
+    if (this.tRout < 0) { let dead = 0, inside = 0; for (let i = E0; i < EN; i++) if (st[i] === DEAD) dead++;
+      for (let i = N0; i < N; i++) if (st[i] === ALIVE && x[i] > 6) inside++;
+      const lost = dead / (EN - E0); this.lost = lost; this.engDead = dead;
+      this.M = 1 - this.MK * lost - 0.006 * inside - (st[this.harold] === DEAD ? 0.3 : 0);
+      if (this.M < 0.4 || (EN - E0 - dead) < 0.2 * (EN - E0)) { this.tRout = t; for (const q of U) q.st = U_PURSUE; }
+    }
+    if (this.step_ % 120 === 0) this.history.push([9 + t / 3600, this.englishStanding()]);
+    this.step_++;
+    if (this.tRout < 0 && t >= DUSK) this.done = true;
+    if (this.tRout >= 0 && t > this.tRout + 1200) this.done = true;
+  }
+  result() { return { held: this.tRout < 0, breakClock: this.tRout >= 0 ? 9 + this.tRout / 3600 : null, engDead: this.engDead, offRidge: this.deadOut, norDead: this.norDead, harold: this.tHarold >= 0 ? 9 + this.tHarold / 3600 : null }; }
+}
+Hastings.C = { ALIVE, DEAD, GONE, EH, EF, HAROLD, NA, NI, NC, M_LINE, M_CHASE, M_RETURN, M_ROUT, DUSK };
+root.Hastings = Hastings;
+if (typeof module !== 'undefined') module.exports = Hastings;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function () {
+'use strict';
+const C = Hastings.C;
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d'), sc = $('suncv'), sctx = sc.getContext('2d');
+let sim = null, running = false, lastDraw = 0, bg = null, broke = false, runs = [];
+const fmt = n => Math.round(n).toLocaleString('en-GB');
+const clockStr = h => { let hh = Math.floor(h), m = Math.round((h - hh) * 60); if (m === 60) { hh++; m = 0; } return (hh > 12 ? hh - 12 : hh) + ':' + String(m).padStart(2, '0'); };
+
+// view: x (metres, uphill) maps to screen y (English at the top), y along the ridge maps to screen x
+const VX0 = -300, VX1 = 170, VY0 = -430, VY1 = 430;
+function size() {
+  const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); bg = null; draw();
+}
+function S(x, y) { return [(y - VY0) / (VY1 - VY0) * cv.width, (VX1 - x) / (VX1 - VX0) * cv.height]; }
+function makeBg(slope) {
+  const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const g = c.getContext('2d');
+  const grd = g.createLinearGradient(0, 0, 0, c.height);
+  if (slope) { const [, yc] = S(0, 0), [, yv] = S(-260, 0);
+    grd.addColorStop(0, '#5E6A48'); grd.addColorStop(yc / c.height, '#6B7550'); grd.addColorStop(yv / c.height, '#4C5A3E'); grd.addColorStop(1, '#3E4A36'); }
+  else { grd.addColorStop(0, '#56603F'); grd.addColorStop(1, '#56603F'); }
+  g.fillStyle = grd; g.fillRect(0, 0, c.width, c.height);
+  if (slope) { g.strokeStyle = 'rgba(20,16,12,.18)'; g.lineWidth = 1;
+    for (let x = -260; x <= 0; x += 26) { const [, yy] = S(x, 0); g.beginPath(); g.moveTo(0, yy); for (let k = 0; k <= 40; k++) { const xx = k / 40 * c.width; g.lineTo(xx, yy + Math.sin(k * 0.7 + x) * 2); } g.stroke(); }
+    const [, yc] = S(0, 0); g.fillStyle = 'rgba(241,230,210,.55)'; g.font = `${Math.round(c.width / 70)}px Archivo, sans-serif`; g.fillText('THE CREST', 12, yc + c.width / 55 + 22); }
+  return c;
+}
+function tint(h) {   // light of the day
+  if (h < 15) return 'rgba(0,0,0,0)';
+  if (h < 16.6) return `rgba(224,140,60,${(h - 15) / 1.6 * 0.16})`;
+  if (h < 17.3) return `rgba(${224 - (h - 16.6) * 200},${120 - (h - 16.6) * 60},${70 + (h - 16.6) * 40},${0.16 + (h - 16.6) / 0.7 * 0.34})`;
+  return 'rgba(30,30,70,.55)';
+}
+function draw() {
+  if (!sim) return;
+  if (!bg) bg = makeBg(sim.o.slope);
+  ctx.drawImage(bg, 0, 0);
+  const r = Math.max(1.2, cv.width / 900);
+  const { x, y, side, ty, st, mode, td, N } = sim;
+  ctx.fillStyle = 'rgba(30,22,20,.7)';
+  for (let i = 0; i < N; i++) if (st[i] === C.DEAD) { const [a, b] = S(x[i], y[i]); ctx.fillRect(a - r * 0.6, b - r * 0.6, r * 1.2, r * 1.2); }
+  const groups = [['#C43828', i => side[i] === 0 && ty[i] !== C.NC], ['#962C22', i => side[i] === 0 && ty[i] === C.NC], ['#F1E6D2', i => side[i] === 1 && mode[i] === C.M_LINE], ['#E0A84A', i => side[i] === 1 && mode[i] !== C.M_LINE]];
+  for (const [col, f] of groups) { ctx.fillStyle = col; ctx.beginPath();
+    for (let i = 0; i < N; i++) { if (st[i] !== C.ALIVE || !f(i)) continue; const [a, b] = S(x[i], y[i]); const rr = ty[i] === C.NC ? r * 1.5 : r; ctx.moveTo(a + rr, b); ctx.arc(a, b, rr, 0, 6.2832); }
+    ctx.fill(); }
+  const h = sim.clock(); ctx.fillStyle = tint(h); ctx.fillRect(0, 0, cv.width, cv.height);
+  $('clock').textContent = clockStr(Math.min(h, 17.5));
+  const s = sim.englishStanding(); $('standing').textContent = fmt(s); $('sub').textContent = 'of ' + fmt(7000 + sim.o.extra);
+  drawSun(h);
+}
+function drawSun(h) {
+  const W = sc.width, H = sc.height, cx = W / 2, cy = H - 30, R = W / 2 - 30; sctx.clearRect(0, 0, W, H);
+  const P = hh => { const u = (hh - 9) / 8.5, a = Math.PI * (1 - u); return [cx + R * Math.cos(a), cy - R * Math.sin(a) * 0.75]; };
+  sctx.lineWidth = 4; sctx.strokeStyle = 'rgba(241,230,210,.25)'; sctx.beginPath(); for (let k = 0; k <= 60; k++) { const [a, b] = P(9 + 8.5 * k / 60); k ? sctx.lineTo(a, b) : sctx.moveTo(a, b); } sctx.stroke();
+  sctx.strokeStyle = '#E0A84A'; sctx.lineWidth = 6; sctx.beginPath(); const n = Math.max(1, Math.round(60 * Math.min(1, (h - 9) / 8.5)));
+  for (let k = 0; k <= n; k++) { const [a, b] = P(9 + 8.5 * k / 60); k ? sctx.lineTo(a, b) : sctx.moveTo(a, b); } sctx.stroke();
+  const [fx, fy] = P(17); sctx.fillStyle = '#B42A1B'; sctx.fillRect(fx - 2, fy - 44, 4, 44); sctx.beginPath(); sctx.moveTo(fx + 2, fy - 44); sctx.lineTo(fx + 30, fy - 36); sctx.lineTo(fx + 2, fy - 28); sctx.fill();
+  const [sx, sy] = P(Math.min(h, 17.5)); const g = sctx.createRadialGradient(sx, sy, 2, sx, sy, 34); const col = h < 16.6 ? '224,168,74' : '232,112,58';
+  g.addColorStop(0, `rgba(${col},1)`); g.addColorStop(1, `rgba(${col},0)`); sctx.fillStyle = g; sctx.beginPath(); sctx.arc(sx, sy, 34, 0, 6.3); sctx.fill();
+  if (sim && sim.tRout >= 0) { const [bx, by] = P(9 + sim.tRout / 3600); sctx.strokeStyle = '#B42A1B'; sctx.lineWidth = 5; sctx.beginPath(); sctx.moveTo(bx - 10, by - 10); sctx.lineTo(bx + 10, by + 10); sctx.moveTo(bx + 10, by - 10); sctx.lineTo(bx - 10, by + 10); sctx.stroke(); }
+}
+function opts() {
+  return { seed: +$('seed').value || 1, slope: +$('slope').checked, chase: +$('chase').checked, feign: +$('feign').checked, high: +$('high').checked, fresh: +$('fresh').checked, extra: +$('extra').value, breakAt: +$('brk').value / 100 };
+}
+function banner(txt, cls) { const b = $('banner'); b.textContent = txt; b.className = 'banner ' + (cls || ''); b.hidden = !txt; }
+function reset() { running = false; broke = false; sim = new Hastings(opts()); bg = null; banner(''); $('play').textContent = '▶ Start the battle'; draw(); }
+function finish() {
+  running = false; $('play').textContent = '▶ Run again';
+  const o = sim.o, r = sim.result(), tags = [];
+  if (!o.slope) tags.push('flat'); if (!o.chase) tags.push('no chasing'); if (!o.feign) tags.push('no feints'); if (!o.high) tags.push('no high arrows'); if (o.fresh) tags.push('fresh legs'); if (o.extra) tags.push('+' + fmt(o.extra) + ' men'); if (o.breakAt !== 0.6) tags.push('breaks at ' + Math.round(o.breakAt * 100) + '%');
+  runs.unshift({ seed: o.seed, held: r.held, clock: r.breakClock, tags: tags.join(', ') || 'history', off: r.offRidge });
+  $('runs').innerHTML = runs.slice(0, 30).map(q => `<li><b>${q.held ? 'Standing at 5:00' : 'Broke at ' + clockStr(q.clock)}</b> · run ${q.seed} · ${q.tags} · ${fmt(q.off)} died off the ridge</li>`).join('');
+}
+function loop(ts) {
+  if (!running) return;
+  const spd = +$('speed').value, budget = 14, t0 = performance.now(); let n = 0;
+  while (performance.now() - t0 < budget && n < spd * 6 && !sim.done) { sim.step(); n++; }
+  if (sim.tRout >= 0 && !broke) { broke = true; banner(`The wall broke at ${clockStr(9 + sim.tRout / 3600)}`, 'red'); }
+  if (sim.done) { if (!broke) banner('Still standing at 5 o\'clock. The light ran out first.', 'gold'); draw(); finish(); return; }
+  if (ts - lastDraw > 40) { draw(); lastDraw = ts; }
+  requestAnimationFrame(loop);
+}
+$('play').onclick = () => { if (sim.done) { $('seed').value = (+$('seed').value || 1) + 1; reset(); }
+  running = !running; $('play').textContent = running ? '❚❚ Pause' : '▶ Continue'; if (running) requestAnimationFrame(loop); };
+$('reset').onclick = () => { $('seed').value = Math.floor(Math.random() * 9000) + 1; reset(); };
+['slope', 'chase', 'feign', 'high', 'fresh', 'extra', 'brk', 'seed'].forEach(id => $(id).addEventListener('change', reset));
+$('extra').addEventListener('input', () => $('extraout').textContent = '+' + fmt(+$('extra').value));
+$('brk').addEventListener('input', () => { const v = +$('brk').value; $('brkout').textContent = v === 60 ? '6 in 10' : v + '%'; });
+window.addEventListener('resize', size);
+reset(); size();
+})();
+
+</script>
+</body>
+</html>
